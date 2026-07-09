@@ -1,0 +1,107 @@
+.zerodha-footer {
+    background: rgb(250, 250, 250);
+    padding: 40px 0 20px;
+    border-top: 1px solid #e8e8e8;
+}
+
+.zerodha-footer .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.footer-logo {
+    width: 180px;
+    margin-bottom: 15px;
+}
+
+.copyright {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.social-link {
+    color: #666;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.social-link:hover {
+    color: #387ed1;
+}
+
+.app-badges {
+    display: flex;
+    gap: 15px;
+}
+
+.app-badge {
+    height: 120px;
+}
+
+.footer-grid h5 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    color: #424242;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #666;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #387ed1;
+}
+
+.footer-legal {
+    margin-top: 30px;
+}
+
+.legal-text {
+    font-size: 10.5px;
+    color: #9b9b9b;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.legal-text strong {
+    color: #666;
+}
+
+.legal-text a {
+    color: #387ed1;
+    text-decoration: none;
+}
+
+.legal-text a:hover {
+    text-decoration: underline;
+}
