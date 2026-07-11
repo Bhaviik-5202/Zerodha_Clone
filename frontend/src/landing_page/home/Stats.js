@@ -1,7 +1,8 @@
-import React from 'react'
+import React from 'react';
+import { Link } from 'react-router-dom';
 
 function Stats() {
-    return (
+  return (
     <div className="container p-3">
       <div className="row p-5">
         <div className="col-6 p-5">
@@ -29,16 +30,16 @@ function Stats() {
           </p>
         </div>
         <div className="col-6 p-5">
-          <img src="media/ecosystem.png" style={{ width: "90%" }} />    
+          <img src="media/ecosystem.png" style={{ width: "90%" }} alt="Zerodha Ecosystem" />
           <div className="text-center">
-            <a href="" className="mx-5" style={{ textDecoration: "none" }}>
+            <Link to={"/products"} className="mx-5" style={{ textDecoration: "none" }}>
               Explore our products{" "}
-              <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
-            </a>
-            <a href="" style={{ textDecoration: "none" }}>
+              <i className="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+            </Link>
+            <Link to={""} style={{ textDecoration: "none" }}>
               Try Kite demo{" "}
-              <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
-            </a>
+              <i className="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+            </Link>
           </div>
         </div>
       </div>

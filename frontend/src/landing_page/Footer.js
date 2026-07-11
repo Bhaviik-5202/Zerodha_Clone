@@ -19,29 +19,29 @@ function Footer() {
               All rights reserved.
             </p>
             <div className="social-icons">
-              <Link to="/" className="social-link" aria-label="Twitter">
+              <Link to="https://x.com/zerodha" className="social-link" aria-label="Twitter" target="_blank">
                 <i className="fa-brands fa-x-twitter"></i>
               </Link>
-              <Link to="#" className="social-link" aria-label="Facebook">
+              <Link to="https://www.facebook.com/zerodha.social" className="social-link" aria-label="Facebook" target="_blank">
                 <i className="fa-brands fa-facebook"></i>
               </Link>
-              <Link to="#" className="social-link" aria-label="LinkedIn">
+              <Link to="https://www.instagram.com/zerodhaonline/" className="social-link" aria-label="LinkedIn" target="_blank">
                 <i className="fa-brands fa-linkedin-in"></i>
               </Link>
-              <Link to="#" className="social-link" aria-label="Instagram">
+              <Link to="https://linkedin.com/company/zerodha" className="social-link" aria-label="Instagram" target="_blank">
                 <i className="fa-brands fa-instagram"></i>
               </Link>
             </div>
 
             <div className="app-badges">
-              <Link to="#">
+              <Link to="https://play.google.com/store/apps/details?id=com.zerodha.kite3&hl=en&pli=1" target="_blank">
                 <img
                   src="media/googlePlayBadge.svg"
                   alt="Get it on Google Play"
                   className="app-badges"
                 />
               </Link>
-              <Link to="#">
+              <Link to="https://apps.apple.com/in/app/kite-zerodha/id1449453802" target="_blank">
                 <img
                   src="media/appstoreBadge.svg"
                   alt="Download on the App Store"
@@ -51,7 +51,7 @@ function Footer() {
             </div>
           </div>
 
-            <div>
+          <div>
             <h5>Company</h5>
             <ul className="footer-links">
               <li>

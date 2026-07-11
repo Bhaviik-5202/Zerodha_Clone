@@ -38,3 +38,31 @@ code {
   border-radius: 10px;
   border: none;
 }
+
+/* Support Card grid and Links */
+.support-card {
+  border: 1px solid #eaeaea;
+  border-radius: 10px;
+  padding: 28px;
+  background-color: #fff;
+  transition: all 0.2s ease-in-out;
+}
+
+.support-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  transform: translateY(-3px);
+}
+
+.support-link {
+  color: #387ed1;
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 2;
+  display: block;
+  transition: color 0.15s ease;
+}
+
+.support-link:hover {
+  color: #1c4b82;
+  text-decoration: underline;
+}

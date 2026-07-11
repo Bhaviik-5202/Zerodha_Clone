@@ -3,39 +3,111 @@ import { Link } from "react-router-dom";
 
 function Hero() {
   return (
-    <section className="container-fluid" id="supportHero">
-      <div className="p-5 " id="supportWrapper">
-        <h2>Support Portal</h2>
-        <Link to="" style={{ textDecoration: "none" }}>
-          My Tickets
-        </Link>
-      </div>
-      <div className="row p-5 m-3">
-        <div className="col-6 p-3">
-          <h3 className="fs-3">
-            Search for an answer or browse help topics to Create a ticket
-          </h3>
-          <input placeholder="Eg. how do I activate F&O" />
-          <br />
-          {/* <Link to="">Track account opening</Link>
-          <Link to="">Track segment activation</Link>
-          <Link to="">Intraday margins</Link>
-          <Link to="">Kite user manual</Link> */}
+    <section
+      className="container-fluid py-5 text-white"
+      id="supportHero"
+      style={{
+        background: "linear-gradient(135deg, #1c4b82 0%, #387ed1 100%)",
+        minHeight: "320px",
+      }}
+    >
+      <div className="container">
+        <div
+          className="d-flex justify-content-between align-items-center mb-5 pb-3"
+          style={{ borderBottom: "1px solid rgba(255,255,255,0.15)" }}
+        >
+          <h4 className="fw-semibold mb-0 fs-5 text-white-50">Support Portal</h4>
+          <Link
+            to=""
+            className="text-white fw-medium text-decoration-none small"
+          >
+            Track tickets
+          </Link>
         </div>
-        <div className="col-6 p-3">
-          <h1 className="fs-3">Featured</h1>
-          <ol>
-            <li>
-              <Link to="" style={{ textDecoration: "none" }}>
-                Current Takeovers and Delisting - January 2024
+        <div className="row g-4 pb-4">
+          <div className="col-lg-7 col-md-12">
+            <h2 className="fs-3 fw-normal lh-base text-white">
+              Search for an answer or browse help topics to create a ticket
+            </h2>
+
+            <div className="position-relative mt-4">
+              <input
+                type="text"
+                placeholder="Eg: how do I activate F&O, login issues, AMC fees..."
+                className="form-control form-control-lg border-0 shadow-sm"
+                style={{
+                  padding: "16px 20px 16px 50px",
+                  fontSize: "1.05rem",
+                  borderRadius: "6px",
+                  backgroundColor: "#fff",
+                  color: "#333",
+                  width: "100%",
+                }}
+              />
+              <i
+                className="fa-solid fa-magnifying-glass position-absolute text-muted"
+                style={{
+                  left: "20px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  fontSize: "1.2rem",
+                }}
+              ></i>
+            </div>
+
+            <div className="mt-3 d-flex flex-wrap gap-3">
+              <Link
+                to=""
+                className="text-white text-decoration-none small opacity-90"
+              >
+                Track account opening
               </Link>
-            </li>
-            <li>
-              <Link to="" style={{ textDecoration: "none" }}>
-                Latest Intraday leverages - MIS & CO
+              <Link
+                to=""
+                className="text-white text-decoration-none small opacity-90"
+              >
+                Track segment activation
               </Link>
-            </li>
-          </ol>
+              <Link
+                to=""
+                className="text-white text-decoration-none small opacity-90"
+              >
+                Intraday margins
+              </Link>
+              <Link
+                to=""
+                className="text-white text-decoration-none small opacity-90"
+              >
+                Kite user manual
+              </Link>
+            </div>
+          </div>
+
+          <div className="col-lg-5 col-md-12 ps-lg-5 mt-5 mt-lg-0">
+            <h4 className="fs-5 fw-semibold mb-3 text-white border-bottom pb-2" style={{ borderColor: "rgba(255,255,255,0.2)" }}>
+              Featured Alerts
+            </h4>
+            <ul className="list-unstyled">
+              <li className="mb-3 d-flex align-items-start">
+                <i className="fa-solid fa-circle-exclamation text-warning me-2 mt-1 small"></i>
+                <Link
+                  to=""
+                  className="text-white text-decoration-none fs-6 opacity-90 lh-sm"
+                >
+                  Current Takeovers and Delisting - January 2024
+                </Link>
+              </li>
+              <li className="d-flex align-items-start">
+                <i className="fa-solid fa-circle-exclamation text-warning me-2 mt-1 small"></i>
+                <Link
+                  to=""
+                  className="text-white text-decoration-none fs-6 opacity-90 lh-sm"
+                >
+                  Latest Intraday leverages - MIS & CO
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
