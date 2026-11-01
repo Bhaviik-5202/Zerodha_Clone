@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
+const DASHBOARD_URL = process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3002";
+
 
 const FAQS = [
   {
@@ -176,7 +178,7 @@ export default function SignUpPage() {
       setMessage("Signup successful! Redirecting to dashboard...");
 
       setTimeout(() => {
-        window.location.href = "http://localhost:3000";
+        window.location.href = DASHBOARD_URL;
       }, 1000);
     } catch (error) {
       setMessage(error.message);
@@ -226,7 +228,7 @@ export default function SignUpPage() {
       setMessage("Login successful! Redirecting to dashboard...");
 
       setTimeout(() => {
-        window.location.href = "http://localhost:3000";
+        window.location.href = DASHBOARD_URL;
       }, 1000);
     } catch (error) {
       setMessage(error.message);

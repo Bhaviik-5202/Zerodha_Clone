@@ -6,12 +6,17 @@ import "./BuyActionWindow.css";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
 
-const BuyActionWindow = ({ uid }) => {
+const BuyActionWindow = ({ uid, mode = "BUY" }) => {
   const [stockQuantity, setStockQuantity] = useState(1);
-  const [stockPrice, setStockPrice] = useState(0.0);
+  const [stockPrice, setStockPrice] = useState(100.0);
+  const [currentMode, setCurrentMode] = useState(mode);
   const generalContext = useContext(GeneralContext);
 
-  const handleBuyClick = async (event) => {
+  const marginRequired = (
+    (Number(stockQuantity) || 0) * (Number(stockPrice) || 0)
+  ).toFixed(2);
+
+  const handleOrderClick = async (event) => {
     event.preventDefault();
 
     try {
@@ -19,14 +24,18 @@ const BuyActionWindow = ({ uid }) => {
         name: uid,
         qty: Number(stockQuantity) || 1,
         price: Number(stockPrice) || 0,
-        mode: "BUY",
+        mode: currentMode,
       });
 
-      console.log("Order placed successfully");
+      console.log(`${currentMode} order placed successfully`);
       generalContext.closeBuyWindow();
     } catch (err) {
       console.error("Error placing order:", err);
-      alert(err.response?.data || "Failed to place order. Please try again.");
+      alert(
+        err.response?.data?.message ||
+          err.response?.data ||
+          "Failed to place order. Please try again."
+      );
     }
   };
 
@@ -35,8 +44,64 @@ const BuyActionWindow = ({ uid }) => {
     generalContext.closeBuyWindow();
   };
 
+  const isBuy = currentMode === "BUY";
+
   return (
-    <div className="container" id="buy-window" draggable="true">
+    <div
+      className="container"
+      id="buy-window"
+      draggable="true"
+      style={{
+        borderTop: isBuy ? "4px solid #4184f3" : "4px solid #df514c",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: "15px",
+        }}
+      >
+        <h4 style={{ margin: 0, fontSize: "1.1rem" }}>
+          {currentMode} {uid}
+        </h4>
+        <div style={{ display: "flex", gap: "6px" }}>
+          <button
+            type="button"
+            onClick={() => setCurrentMode("BUY")}
+            style={{
+              padding: "3px 10px",
+              border: "none",
+              borderRadius: "3px",
+              fontSize: "0.8rem",
+              fontWeight: "600",
+              cursor: "pointer",
+              backgroundColor: isBuy ? "#4184f3" : "#f1f1f1",
+              color: isBuy ? "#fff" : "#666",
+            }}
+          >
+            BUY
+          </button>
+          <button
+            type="button"
+            onClick={() => setCurrentMode("SELL")}
+            style={{
+              padding: "3px 10px",
+              border: "none",
+              borderRadius: "3px",
+              fontSize: "0.8rem",
+              fontWeight: "600",
+              cursor: "pointer",
+              backgroundColor: !isBuy ? "#df514c" : "#f1f1f1",
+              color: !isBuy ? "#fff" : "#666",
+            }}
+          >
+            SELL
+          </button>
+        </div>
+      </div>
+
       <div className="regular-order">
         <div className="inputs">
           <fieldset>
@@ -45,6 +110,7 @@ const BuyActionWindow = ({ uid }) => {
               type="number"
               name="qty"
               id="qty"
+              min="1"
               onChange={(e) => setStockQuantity(e.target.value)}
               value={stockQuantity}
             />
@@ -56,6 +122,7 @@ const BuyActionWindow = ({ uid }) => {
               name="price"
               id="price"
               step="0.05"
+              min="0"
               onChange={(e) => setStockPrice(e.target.value)}
               value={stockPrice}
             />
@@ -64,10 +131,18 @@ const BuyActionWindow = ({ uid }) => {
       </div>
 
       <div className="buttons">
-        <span>Margin required ₹140.65</span>
+        <span>Margin required ₹{marginRequired}</span>
         <div>
-          <button type="button" className="btn btn-blue" onClick={handleBuyClick}>
-            Buy
+          <button
+            type="button"
+            className={isBuy ? "btn btn-blue" : "btn btn-red"}
+            style={{
+              backgroundColor: isBuy ? "#4184f3" : "#df514c",
+              borderColor: isBuy ? "#4184f3" : "#df514c",
+            }}
+            onClick={handleOrderClick}
+          >
+            {currentMode}
           </button>
           <button
             type="button"

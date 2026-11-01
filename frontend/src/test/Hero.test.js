@@ -13,6 +13,6 @@ describe("Hero Component", () => {
     );
     const heroImage = screen.getByAltText(/image/i);
     expect(heroImage).toBeInTheDocument();
-    expect(heroImage).toHaveAttribute("src", "media/main.svg");
+    expect(heroImage).toHaveAttribute("src", "/media/main.svg");
   });
 });

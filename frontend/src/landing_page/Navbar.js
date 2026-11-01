@@ -1,18 +1,28 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 function Navbar() {
+  const location = useLocation();
+
+  const isActive = (path) => {
+    return location.pathname === path ? "nav-link active fw-medium text-primary" : "nav-link text-muted";
+  };
+
   return (
     <nav
-      className="navbar navbar-expand-lg border-bottom"
+      className="navbar navbar-expand-lg border-bottom sticky-top bg-white"
       style={{ backgroundColor: "#FFF" }}
     >
-      <div className="container p-2">
+      <div className="container py-2">
         <Link className="navbar-brand" to="/">
-          <img src="media/logo.svg" style={{ width: "25%" }} alt="Logo" />
+          <img
+            src="/media/logo.svg"
+            style={{ width: "130px", height: "auto" }}
+            alt="Zerodha Logo"
+          />
         </Link>
         <button
-          className="navbar-toggler"
+          className="navbar-toggler border-0"
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarSupportedContent"
@@ -23,35 +33,44 @@ function Navbar() {
           <span className="navbar-toggler-icon"></span>
         </button>
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
-          <form className="d-flex" role="search">
-            <ul className="navbar-nav mb-lg-0">
+          <div className="ms-auto">
+            <ul className="navbar-nav align-items-center mb-2 mb-lg-0 gap-2">
               <li className="nav-item">
-                <Link className="nav-link active" aria-current="page" to="/signup">
-                  Signup
+                <Link className={isActive("/signup")} to="/signup">
+                  Signup / Login
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link active" to="/about">
+                <Link className={isActive("/about")} to="/about">
                   About
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link active" to="/products">
-                  Product
+                <Link className={isActive("/products")} to="/products">
+                  Products
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link active" to="/pricing">
+                <Link className={isActive("/pricing")} to="/pricing">
                   Pricing
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link active" to="/support">
+                <Link className={isActive("/support")} to="/support">
                   Support
                 </Link>
               </li>
+              <li className="nav-item ms-lg-3">
+                <a
+                  href="http://localhost:3002"
+                  className="btn btn-outline-primary btn-sm px-3 py-1 fw-semibold"
+                  style={{ borderRadius: "4px" }}
+                >
+                  <i className="fa-solid fa-chart-line me-1"></i> Kite App
+                </a>
+              </li>
             </ul>
-          </form>
+          </div>
         </div>
       </div>
     </nav>
@@ -59,3 +78,4 @@ function Navbar() {
 }
 
 export default Navbar;
+

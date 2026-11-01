@@ -19,6 +19,8 @@ router.get("/allPositions", positionController.getAllPositions);
 // router.get("/addPositions", positionController.addPositions);
 
 // Orders
+router.get("/allOrders", orderController.getAllOrders);
 router.post("/newOrder", orderController.createOrder);
 
 module.exports = router;
+

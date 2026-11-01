@@ -6,39 +6,40 @@ const TEAM_MEMBERS = [
     id: "nikhil",
     name: "Nikhil Kamath",
     title: "Co-founder & CFO",
-    img: "./media/NithinKamath.jpg"
+    img: "/media/NikhilKamath.jpg",
   },
   {
     id: "kailash",
     name: "Dr. Kailash Nadh",
     title: "CTO",
-    img: "./media/KailashNadh.jpg"
+    img: "/media/KailashNadh.jpg",
   },
   {
     id: "venu",
     name: "Venu Madhav",
     title: "COO",
-    img: "./media/VenuMadhav.jpg"
+    img: "/media/VenuMadhav.jpg",
   },
   {
     id: "seema",
     name: "Seema Patil",
     title: "Director",
-    img: "./media/SeemaPatil.jpg"
+    img: "/media/SeemaPatil.jpg",
   },
   {
     id: "karthik",
     name: "Karthik Rangappa",
     title: "Chief of Education",
-    img: "./media/KarthikRangappa.jpg"
+    img: "/media/KarthikRangappa.jpg",
   },
   {
     id: "austin",
     name: "Austin Prakesh",
     title: "Director",
-    img: "./media/AustinPrakesh.jpg"
-  }
+    img: "/media/AustinPrakesh.jpg",
+  },
 ];
+
 
 
 

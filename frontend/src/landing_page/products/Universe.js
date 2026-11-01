@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function Universe() {
   return (
@@ -114,12 +115,13 @@ function Universe() {
         </div>
 
         <div className="col-12 mt-3">
-          <button
-            className="btn btn-primary px-5 py-2 fs-5"
-            style={{ borderRadius: "4px" }}
+          <Link
+            to="/signup"
+            className="btn btn-primary px-5 py-2 fs-5 text-decoration-none"
+            style={{ borderRadius: "4px", display: "inline-block" }}
           >
             Sign up for free
-          </button>
+          </Link>
         </div>
       </div>
     </div>

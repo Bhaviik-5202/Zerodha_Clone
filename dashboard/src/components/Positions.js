@@ -21,7 +21,7 @@ const Positions = () => {
 
       <div className="order-table">
         <table>
-          <tbody>
+          <thead>
             <tr>
               <th>Product</th>
               <th>Instrument</th>
@@ -31,22 +31,23 @@ const Positions = () => {
               <th>P&L</th>
               <th>Chg.</th>
             </tr>
-
+          </thead>
+          <tbody>
             {positions.map((stock, index) => {
-              const curValue = stock.price * stock.qty;
-              const isProfit = curValue - stock.avg * stock.qty >= 0.0;
+              const curValue = (stock.price || 0) * (stock.qty || 0);
+              const isProfit = curValue - (stock.avg || 0) * (stock.qty || 0) >= 0.0;
               const profClass = isProfit ? "profit" : "loss";
               const dayClass = stock.isLoss ? "loss" : "profit";
 
               return (
-                <tr key={index}>
+                <tr key={stock._id || index}>
                   <td>{stock.product}</td>
                   <td>{stock.name}</td>
                   <td>{stock.qty}</td>
-                  <td>{stock.avg.toFixed(2)}</td>
-                  <td>{stock.price.toFixed(2)}</td>
+                  <td>{Number(stock.avg).toFixed(2)}</td>
+                  <td>{Number(stock.price).toFixed(2)}</td>
                   <td className={profClass}>
-                    {(curValue - stock.avg * stock.qty).toFixed(2)}
+                    {(curValue - (stock.avg || 0) * (stock.qty || 0)).toFixed(2)}
                   </td>
                   <td className={dayClass}>{stock.day}</td>
                 </tr>

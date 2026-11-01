@@ -12,10 +12,10 @@ function OpenAccount() {
         </p>
         <Link
           to={'/signup'}
-          className="p-2 btn btn-primary fs-5 mb-5"
-          style={{ width: "20%", margin: "0 auto" }}
+          className="p-2 btn btn-primary fs-5 mb-5 px-4"
+          style={{ maxWidth: "220px", margin: "0 auto" }}
         >
-          Sign up Now
+          Sign up now
         </Link>
       </div>
     </div>

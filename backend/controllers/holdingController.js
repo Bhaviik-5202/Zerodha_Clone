@@ -2,13 +2,18 @@ const { HoldingsModel } = require("../model/HoldingsModel");
 
 const getAllHoldings = async (req, res) => {
   try {
-    const allHoldings = await HoldingsModel.find({});
+    let allHoldings = await HoldingsModel.find({});
+    if (allHoldings.length === 0) {
+      await HoldingsModel.insertMany(tempHoldings);
+      allHoldings = await HoldingsModel.find({});
+    }
     res.json(allHoldings);
   } catch (error) {
     console.error("Error fetching holdings:", error);
     res.status(500).json({ message: "Failed to fetch holdings" });
   }
 };
+
 
 const addHoldings = async (req, res) => {
   try {
