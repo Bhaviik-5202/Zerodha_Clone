@@ -1,15 +1,10 @@
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
 }
 
 .dashboard-container {
@@ -34,12 +29,13 @@ code {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  gap: 8px;
 }
 
 .funds p {
   font-size: 0.8rem;
-  color: rgb(179, 179, 179);
-  margin-right: 8px;
+  color: rgb(151, 151, 151);
+  margin: 0 4px 0 0;
 }
 
 .btn {
@@ -47,49 +43,22 @@ code {
   padding: 10px 20px;
   border-radius: 2px;
   color: #fff;
-  margin-right: 2px;
-  margin-left: 2px;
 }
 
 .btn-green {
   background: #4caf50;
 }
 
+.btn-green:hover {
+  background: #43a047;
+}
+
 .btn-blue {
   background: #4184f3;
 }
 
-.row {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  margin-top: 5%;
-}
-
-.col {
-  flex-basis: 48%;
-  text-align: left;
-}
-
-.col span {
-  display: flex;
-  align-items: center;
-  margin-bottom: 2%;
-}
-
-.section-icon {
-  transform: scale(0.8);
-  color: rgb(66, 56, 56);
-  padding: 0;
-  margin: 0;
-  margin-right: 10px;
-}
-
-.col span p {
-  display: inline-block;
-  font-size: 1.2rem;
-  font-weight: 300;
+.btn-blue:hover {
+  background: #2f73e6;
 }
 
 .table {
@@ -98,6 +67,7 @@ code {
 }
 
 .table .data {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -135,16 +105,7 @@ code {
 
 .commodity p {
   margin-bottom: 10%;
-  color: #c9c9c9;
-}
-
-/* sudo selectors */
-.btn-blue:hover {
-  background: #74a7fa;
-}
-
-.btn-green:hover {
-  background: #7bdd7f;
+  color: #9b9b9b;
 }
 
 .title {
@@ -152,6 +113,11 @@ code {
   font-weight: 300;
   color: rgb(71, 71, 71);
   margin-bottom: 2%;
+}
+
+.orders {
+  width: 100%;
+  height: 90vh;
 }
 
 .order-table table {
@@ -168,27 +134,14 @@ code {
   text-align: right;
   padding: 15px 10px;
   color: rgb(145, 145, 145);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 0.8rem;
 }
 
 .order-table tr th:first-child,
 .order-table tr td:first-child {
   text-align: left;
-}
-
-.order-table tr th:nth-child(1),
-.order-table tr th:nth-child(4) {
   border-right: 1px solid #f1f1f1;
-}
-
-.order-table tr td:nth-child(1),
-.order-table tr td:nth-child(4) {
-  border-right: 1px solid #f1f1f1;
-}
-
-.order-table tr td:last-child {
-  font-size: 0.6rem;
 }
 
 .order-table td {
@@ -197,10 +150,6 @@ code {
   font-weight: 400;
   font-size: 0.9rem;
   color: rgb(73, 73, 73);
-}
-
-.align-left {
-  text-align: left;
 }
 
 .order-table td.profit {
@@ -212,41 +161,43 @@ code {
 }
 
 .row {
+  width: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   margin-top: 5%;
+  gap: 16px;
 }
 
 .col {
-  flex-basis: 33%;
+  flex: 1;
+  text-align: left;
+}
+
+.col span {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2%;
+}
+
+.col span p {
+  display: inline-block;
+  font-size: 1.2rem;
+  font-weight: 300;
 }
 
 .col h5 {
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   color: rgb(71, 71, 71);
-  font-weight: 300;
-}
-
-.col h5 span {
-  font-weight: 300;
-  font-size: 0.9rem;
+  font-weight: 400;
+  margin: 0;
 }
 
 .col p {
-  font-size: 0.8rem;
-  color: rgb(153, 153, 153);
+  font-size: 0.85rem;
+  color: rgb(136, 136, 136);
   font-weight: 300;
-  margin-top: 2%;
-}
-
-.row .col:last-child h5 {
-  color: rgb(72, 194, 55);
-}
-
-/* sudo selector */
-.item:hover {
-  cursor: pointer;
+  margin-top: 4px;
 }
 
 .menu-container {
@@ -259,11 +210,6 @@ code {
   justify-content: space-between;
 }
 
-.logo {
-  width: 30px;
-  height: 20px;
-}
-
 .menus {
   display: flex;
   align-items: center;
@@ -272,6 +218,8 @@ code {
 
 .menus ul {
   list-style-type: none;
+  margin: 0;
+  padding: 0;
 }
 
 .menus li {
@@ -281,18 +229,21 @@ code {
 }
 
 .menu {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 400;
   color: rgb(70, 70, 70);
 }
 
-.menu.selected {
+.menu.selected,
+.menu:hover {
   color: rgb(245, 104, 52);
 }
 
-hr {
-  border-left: 0.8px solid rgb(243, 242, 242);
+.menus hr {
+  border: none;
+  border-left: 0.8px solid rgb(230, 230, 230);
   height: 30px;
+  margin: 0;
 }
 
 .profile {
@@ -305,176 +256,24 @@ hr {
 .profile .avatar {
   width: 30px;
   height: 30px;
-  text-align: center;
-  position: relative;
   font-size: 0.7rem;
-  font-weight: 400;
-  color: rgb(221, 139, 221);
+  font-weight: 500;
+  color: rgb(180, 90, 180);
   justify-content: center;
   align-items: center;
   border-radius: 100%;
-  text-align: center;
   display: flex;
   background: rgb(252, 229, 252);
   margin-right: 8px;
 }
 
 .profile .username {
-  font-size: 0.8rem;
-  font-weight: 300;
-}
-
-/* sudo selectors */
-
-.menu:hover {
-  color: rgb(245, 104, 52);
-}
-
-.profile:hover {
-  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 400;
 }
 
 .profile:hover .username {
-  cursor: pointer;
   color: rgb(223, 91, 43);
-}
-
-.orders {
-  width: 100%;
-  height: 90vh;
-}
-
-.no-orders {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.no-orders .icon {
-  transform: scale(4);
-  color: rgb(173, 173, 173);
-  display: block;
-}
-
-.no-orders p {
-  margin-top: 6%;
-  color: rgb(173, 173, 173);
-  font-size: 1rem;
-  font-weight: 300;
-}
-
-.btn {
-  text-decoration: none;
-  background: rgb(77, 77, 248);
-  padding: 10px 20px;
-  border-radius: 2px;
-  color: #fff;
-  margin-top: 2%;
-}
-
-.btn:hover {
-  background: rgb(110, 110, 253);
-}
-
-.title {
-  font-size: 1.3rem;
-  font-weight: 300;
-  color: rgb(71, 71, 71);
-  margin-bottom: 2%;
-}
-
-.order-table table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.order-table tr {
-  border-top: 1px solid rgb(211, 211, 211);
-  border-bottom: 1px solid rgb(211, 211, 211);
-}
-
-.order-table th {
-  text-align: right;
-  padding: 15px 10px;
-  color: rgb(145, 145, 145);
-  font-weight: 300;
-  font-size: 0.8rem;
-}
-
-.order-table tr th:first-child,
-.order-table tr td:first-child {
-  text-align: left;
-}
-
-.order-table tr td:first-child p {
-    background: rgb(255, 197, 197);
-    color: rgb(233, 120, 120);
-    width: 50%;
-    text-align: center;
-    border-radius: 2px;
-}
-
-.order-table tr td:last-child {
-  font-size: 0.6rem;
-}
-
-.order-table td {
-  padding: 10px 10px;
-  text-align: right;
-  font-weight: 400;
-  font-size: 0.9rem;
-  color: rgb(73, 73, 73);
-}
-
-.align-left {
-  text-align: left;
-}
-
-.order-table td.profit {
-  color: rgb(72, 194, 55);
-}
-
-.order-table td.loss {
-  color: rgb(250, 118, 78);
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 5%;
-}
-
-.col {
-  flex-basis: 33%;
-}
-
-.col h5 {
-  font-size: 1.8rem;
-  color: rgb(71, 71, 71);
-  font-weight: 300;
-}
-
-.col h5 span {
-  font-weight: 300;
-  font-size: 0.9rem;
-}
-
-.col p {
-  font-size: 0.8rem;
-  color: rgb(153, 153, 153);
-  font-weight: 300;
-  margin-top: 2%;
-}
-
-.row .col:last-child h5 {
-  color: rgb(72, 194, 55);
-}
-
-/* sudo selector */
-.item:hover {
-  cursor: pointer;
 }
 
 .username h6 {
@@ -486,10 +285,9 @@ hr {
 
 .divider {
   border: none;
-  background: #d1d1d1;
+  background: #e5e5e5;
   height: 1px;
-  margin: 20px 0;
-  margin-bottom: 5%;
+  margin: 20px 0 4%;
 }
 
 .section {
@@ -508,25 +306,19 @@ hr {
   font-weight: 300;
 }
 
-.section-icon {
-  transform: scale(0.8);
-  color: rgb(112, 112, 112);
-  padding: 0;
-  margin: 0;
-  margin-right: 10px;
-}
-
 .data {
-  width: 50%;
+  width: 60%;
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .data .first h3 {
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   font-weight: 300;
   color: rgb(71, 71, 71);
+  margin: 0;
 }
 
 .data .first p {
@@ -536,20 +328,27 @@ hr {
 
 .data .first small {
   font-size: 0.8rem;
+}
+
+.data .first .profit,
+.profit {
   color: rgb(72, 194, 55);
 }
 
-.data .first .profit {
-  color: rgb(72, 194, 55);
+.data .first .loss,
+.loss {
+  color: #df514c;
 }
 
 .data hr {
-  border-left: 0.6px solid rgb(243, 242, 242);
+  border: none;
+  border-left: 0.6px solid rgb(235, 235, 235);
   height: 70px;
+  margin: 0;
 }
 
 .data .second p {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: rgb(136, 136, 136);
   margin-bottom: 10px;
   white-space: nowrap;
@@ -557,13 +356,9 @@ hr {
 
 .data .second p span {
   display: inline;
-  margin-left: 5%;
+  margin-left: 8px;
   font-size: 0.9rem;
-  color: rgb(100, 100, 100);
-}
-
-.section hr {
-  margin-top: 6%;
+  color: rgb(80, 80, 80);
 }
 
 .topbar-container {
@@ -587,16 +382,9 @@ hr {
   justify-content: space-around;
 }
 
-.nifty {
-  flex-basis: 40%;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  z-index: -2;
-}
-
+.nifty,
 .sensex {
-  flex-basis: 40%;
+  flex-basis: 45%;
   display: flex;
   align-items: center;
   justify-content: space-evenly;
@@ -604,7 +392,7 @@ hr {
 
 .nifty > *,
 .sensex > * {
-  margin-right: 8px;
+  margin-right: 6px;
 }
 
 .index {
@@ -615,21 +403,10 @@ hr {
   white-space: nowrap;
 }
 
-.index-points {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: rgb(223, 73, 73);
-}
-
+.index-points,
 .percent {
   font-size: 0.8rem;
-  font-weight: 400;
-  color: rgb(146, 146, 146);
-}
-
-/* sudo selectors */
-.index:hover {
-  cursor: pointer;
+  font-weight: 500;
 }
 
 .watchlist-container {
@@ -644,73 +421,70 @@ hr {
 .search-container {
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: space-between;
   position: relative;
+  border-bottom: 0.8px solid rgb(235, 234, 234);
 }
 
 .search {
   width: 100%;
-  height: 6%;
   border: none;
-  padding: 15px 20px;
-  font-size: 0.9rem;
+  padding: 14px 65px 14px 16px;
+  font-size: 0.85rem;
   font-weight: 400;
-  color: rgb(241, 241, 241);
-  border-bottom: 0.8px solid rgb(235, 234, 234);
+  color: #333;
+}
+
+.search:focus {
+  outline: none;
 }
 
 .counts {
   position: absolute;
-  right: 20px;
-  font-size: 0.9rem;
+  right: 16px;
+  font-size: 0.8rem;
   font-weight: 400;
-  color: rgb(177, 177, 177);
+  color: rgb(150, 150, 150);
 }
 
 .list {
   list-style-type: none;
-  padding-bottom: 12%;
+  padding: 0 0 24px 0;
+  margin: 0;
 }
 
 .list li {
   border-bottom: 0.8px solid rgb(235, 234, 234);
-  padding: 12px 10px 12px 14px;
+  padding: 12px 14px;
   position: relative;
+}
+
+.list li:hover {
+  cursor: pointer;
+  background-color: #f3f3f3;
+}
+
+.list li:hover > .actions {
+  display: flex;
 }
 
 .item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-weight: 300;
-  font-size: 0.8rem;
+  font-weight: 400;
+  font-size: 0.82rem;
   position: relative;
 }
 
-.item-info {
+.item p {
+  margin: 0;
+}
+
+.itemInfo {
   display: flex;
-  justify-content: space-evenly;
   align-items: center;
-}
-
-.item-info > * {
-  margin-right: 8px;
-}
-
-.item-info span:nth-child(1) {
-  color: rgb(141, 141, 141);
-  flex: 1;
-}
-
-.item-info span:nth-child(2) {
-  color: rgb(223, 73, 73);
-  margin-right: 12px;
-  flex: 2;
-}
-
-.item-info span:nth-child(3) {
-  color: rgb(223, 73, 73);
-  flex: 1;
+  gap: 6px;
 }
 
 .actions {
@@ -722,30 +496,29 @@ hr {
   align-items: center;
   justify-content: flex-end;
   display: none;
+  background: linear-gradient(90deg, transparent 0%, #f3f3f3 35%);
 }
 
 .actions span button {
-  width: 40px;
-  height: 30px;
+  width: 36px;
+  height: 28px;
   border-radius: 4px;
   text-align: center;
-  margin-right: 8px;
+  margin-right: 6px;
   cursor: pointer;
 }
 
 .buy {
   background-color: #4184f3;
   color: #fff;
-  font-weight: 400;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   border: 0.7px solid #4184f3;
 }
 
 .sell {
   background-color: #ff5722;
   color: #fff;
-  font-weight: 400;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   border: 0.7px solid #ff5722;
 }
 
@@ -754,39 +527,13 @@ hr {
   border: 0.7px solid #9b9b9b;
 }
 
+.action:hover {
+  background-color: rgb(230, 230, 230);
+}
+
 .icon {
-  transform: scale(0.7);
+  transform: scale(0.75);
   color: rgb(65, 65, 65);
-}
-
-.watchlist-number {
-  height: 6%;
-  width: 32%;
-  box-sizing: border-box;
-  position: fixed;
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  bottom: 1px;
-  padding: 20px 20px 20px 0;
-  left: 0;
-  border: 1px solid rgb(231, 231, 231);
-  z-index: 5;
-  background: #fff;
-}
-
-.watchlist-number ul {
-  list-style-type: none;
-}
-
-.watchlist-number ul li {
-  display: inline-block;
-  padding: 10px 20px;
-  border-right: 1px solid rgb(231, 231, 231);
-}
-
-.watchlist-number ul li:nth-child(1) {
-  color: rgb(223, 73, 73);
 }
 
 .down {
@@ -794,53 +541,5 @@ hr {
 }
 
 .up {
-  color: rgb(103, 201, 136);
+  color: rgb(76, 175, 80);
 }
-
-.settings {
-  transform: scale(0.8);
-  color: rgb(105, 105, 105);
-}
-
-/* sudo selectors */
-.search:focus {
-  outline: none;
-}
-
-.list li:hover {
-  cursor: move;
-  background-color: #f3f3f3;
-}
-
-.list li:hover > .actions {
-  display: flex;
-  cursor: move;
-}
-
-/* TODO */
-.list li::before {
-  content: "";
-  background: transparent;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-.watchlist-number ul li:hover {
-  color: rgb(245, 104, 52);
-  cursor: pointer;
-  background: rgb(243, 243, 243);
-}
-
-.settings:hover {
-  cursor: pointer;
-}
-
-.action:hover {
-  background-color: rgb(212, 212, 212);
-}
-
-
-

@@ -1,23 +1,23 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import React, { useState, useEffect, useContext } from "react";
+import { api } from "../api/client";
+import GeneralContext from "./GeneralContext";
 
 import { VerticalGraph } from "./VerticalGraph";
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
-
 const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
+  const { refreshKey } = useContext(GeneralContext);
 
   useEffect(() => {
-    axios
-      .get(`${API_BASE_URL}/allHoldings`)
+    api
+      .get("/allHoldings")
       .then((res) => {
-        setAllHoldings(res.data);
+        setAllHoldings(Array.isArray(res.data) ? res.data : []);
       })
       .catch((err) => {
         console.error("Failed to fetch holdings:", err);
       });
-  }, []);
+  }, [refreshKey]);
 
   const labels = allHoldings.map((subArray) => subArray["name"]);
 

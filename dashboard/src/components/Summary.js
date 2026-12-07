@@ -1,11 +1,24 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import React, { useState, useEffect, useContext } from "react";
+import { api } from "../api/client";
+import GeneralContext from "./GeneralContext";
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
+function formatCompactINR(value) {
+  const num = Number(value) || 0;
+  if (Math.abs(num) >= 1000) {
+    return `${(num / 1000).toFixed(2)}k`;
+  }
+  return num.toFixed(2);
+}
 
 const Summary = () => {
   const [userName, setUserName] = useState("User");
   const [holdings, setHoldings] = useState([]);
+  const [funds, setFunds] = useState({
+    availableCash: 0,
+    usedMargin: 0,
+    openingBalance: 0,
+  });
+  const { refreshKey } = useContext(GeneralContext);
 
   useEffect(() => {
     try {
@@ -20,17 +33,19 @@ const Summary = () => {
       console.error("Error reading user from localStorage:", e);
     }
 
-    axios
-      .get(`${API_BASE_URL}/allHoldings`)
-      .then((res) => {
-        if (Array.isArray(res.data)) {
-          setHoldings(res.data);
+    Promise.all([api.get("/allHoldings"), api.get("/funds")])
+      .then(([holdingsRes, fundsRes]) => {
+        if (Array.isArray(holdingsRes.data)) {
+          setHoldings(holdingsRes.data);
+        }
+        if (fundsRes.data) {
+          setFunds(fundsRes.data);
         }
       })
       .catch((err) => {
-        console.error("Failed to fetch holdings for summary:", err);
+        console.error("Failed to fetch summary data:", err);
       });
-  }, []);
+  }, [refreshKey]);
 
   const totalInvestment = holdings.reduce(
     (acc, stock) => acc + (stock.avg || 0) * (stock.qty || 0),
@@ -61,17 +76,18 @@ const Summary = () => {
 
         <div className="data">
           <div className="first">
-            <h3>4.04k</h3>
+            <h3>₹{formatCompactINR(funds.availableCash)}</h3>
             <p>Margin available</p>
           </div>
           <hr />
 
           <div className="second">
             <p>
-              Margins used <span>3.75k</span>{" "}
+              Margins used <span>₹{formatCompactINR(funds.usedMargin)}</span>
             </p>
             <p>
-              Opening balance <span>4.04k</span>{" "}
+              Opening balance{" "}
+              <span>₹{formatCompactINR(funds.openingBalance)}</span>
             </p>
           </div>
         </div>
@@ -87,11 +103,11 @@ const Summary = () => {
           <div className="first">
             <h3 className={isOverallProfit ? "profit" : "loss"}>
               {isOverallProfit ? "+" : ""}
-              {(totalPL / 1000).toFixed(2)}k{" "}
+              {formatCompactINR(totalPL)}{" "}
               <small>
                 {isOverallProfit ? "+" : ""}
                 {plPercentage}%
-              </small>{" "}
+              </small>
             </h3>
             <p>P&L</p>
           </div>
@@ -99,10 +115,10 @@ const Summary = () => {
 
           <div className="second">
             <p>
-              Current Value <span>{(currentValue / 1000).toFixed(2)}k</span>{" "}
+              Current Value <span>₹{formatCompactINR(currentValue)}</span>
             </p>
             <p>
-              Investment <span>{(totalInvestment / 1000).toFixed(2)}k</span>{" "}
+              Investment <span>₹{formatCompactINR(totalInvestment)}</span>
             </p>
           </div>
         </div>
@@ -113,4 +129,3 @@ const Summary = () => {
 };
 
 export default Summary;
-

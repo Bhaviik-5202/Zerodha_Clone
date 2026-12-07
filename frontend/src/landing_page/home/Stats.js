@@ -1,12 +1,36 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
+const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
+const DASHBOARD_URL = process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3002";
+
 function Stats() {
+  const [liveStats, setLiveStats] = useState(null);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/public/stats`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.registeredUsers === "number") {
+          setLiveStats(data);
+        }
+      })
+      .catch(() => {
+        // ignore if backend is offline
+      });
+  }, []);
+
   return (
     <div className="container p-3">
-      <div className="row p-5">
-        <div className="col-6 p-5">
-          <h1 className="fs-2 mb-5">Trust with confidence</h1>
+      <div className="row p-3 p-lg-5 align-items-center">
+        <div className="col-12 col-lg-6 p-3 p-lg-5">
+          <h1 className="fs-2 mb-4">Trust with confidence</h1>
+          {liveStats && (
+            <div className="alert alert-light border small text-secondary py-2 px-3 mb-4">
+              <strong>Live Clone Stats:</strong> {liveStats.registeredUsers} registered accounts •{" "}
+              {liveStats.executedOrders} orders executed • {liveStats.listedInstruments} NSE stocks
+            </div>
+          )}
           <h2 className="fs-4">Customer-first always</h2>
           <p className="text-muted">
             That's why 1.3+ crore customers trust Zerodha with ₹3.5+ lakh crores
@@ -29,17 +53,17 @@ function Stats() {
             money.
           </p>
         </div>
-        <div className="col-6 p-5">
-          <img src="media/ecosystem.png" style={{ width: "90%" }} alt="Zerodha Ecosystem" />
-          <div className="text-center">
-            <Link to={"/products"} className="mx-5" style={{ textDecoration: "none" }}>
+        <div className="col-12 col-lg-6 p-3 p-lg-5 text-center">
+          <img src="/media/ecosystem.png" style={{ width: "90%" }} alt="Zerodha Ecosystem" />
+          <div className="text-center mt-3 d-flex justify-content-center flex-wrap gap-4">
+            <Link to={"/products"} style={{ textDecoration: "none" }}>
               Explore our products{" "}
               <i className="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
             </Link>
-            <Link to={""} style={{ textDecoration: "none" }}>
+            <a href={DASHBOARD_URL} style={{ textDecoration: "none" }}>
               Try Kite demo{" "}
               <i className="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
-            </Link>
+            </a>
           </div>
         </div>
       </div>

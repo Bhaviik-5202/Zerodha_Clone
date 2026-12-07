@@ -1,7 +1,7 @@
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 const express = require("express");
-const bodyParser = require("body-parser");
 const cors = require("cors");
 const { connectDB } = require("./config/db");
 const apiRouter = require("./routes/api");
@@ -11,16 +11,27 @@ const mongoUri = process.env.MONGO_URL;
 
 const app = express();
 
-// Middleware
 app.use(cors());
-app.use(bodyParser.json());
+app.use(express.json());
 
-// API Routes
+app.get("/health", (_req, res) => {
+  res.json({ status: "ok", timestamp: new Date().toISOString() });
+});
+
 app.use("/", apiRouter);
 
-// Start server
+app.use((_req, res) => {
+  res.status(404).json({ message: "Route not found" });
+});
+
+app.use((err, _req, res, _next) => {
+  console.error("Unhandled server error:", err);
+  res.status(err.status || 500).json({
+    message: err.message || "Internal server error",
+  });
+});
+
 app.listen(PORT, async () => {
-  console.log("App Started");
   await connectDB(mongoUri);
   console.log(`Server is running on port ${PORT}`);
 });

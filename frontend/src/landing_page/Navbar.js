@@ -1,11 +1,29 @@
 import React from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+
+const DASHBOARD_URL = process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3002";
 
 function Navbar() {
   const location = useLocation();
+  const navigate = useNavigate();
 
   const isActive = (path) => {
     return location.pathname === path ? "nav-link active fw-medium text-primary" : "nav-link text-muted";
+  };
+
+  const handleKiteAppClick = (e) => {
+    e.preventDefault();
+    const token = localStorage.getItem("token");
+    const user = localStorage.getItem("user");
+    if (token) {
+      const hashParams = new URLSearchParams({
+        token,
+        ...(user ? { user } : {}),
+      }).toString();
+      window.location.href = `${DASHBOARD_URL}/#${hashParams}`;
+      return;
+    }
+    navigate("/signup");
   };
 
   return (
@@ -62,7 +80,8 @@ function Navbar() {
               </li>
               <li className="nav-item ms-lg-3">
                 <a
-                  href="http://localhost:3002"
+                  href={DASHBOARD_URL}
+                  onClick={handleKiteAppClick}
                   className="btn btn-outline-primary btn-sm px-3 py-1 fw-semibold"
                   style={{ borderRadius: "4px" }}
                 >

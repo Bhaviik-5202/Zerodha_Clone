@@ -20,6 +20,11 @@ const UserSchema = new Schema(
       required: [true, "Your password is required"],
       minlength: 6,
     },
+    mobile: {
+      type: String,
+      trim: true,
+      default: "",
+    },
   },
   { timestamps: true },
 );

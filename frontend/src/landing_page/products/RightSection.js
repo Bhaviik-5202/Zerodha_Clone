@@ -1,25 +1,27 @@
 import React from "react";
-import { Link } from "react-router-dom";
 
 function RightSection({ imageURL, productName, productDesription, learnMore }) {
+  const isExternal = learnMore && learnMore.startsWith("http");
   return (
     <div className="container mt-5">
-      <div className="row">
-        <div className="col-6 p-5 mt-5">
+      <div className="row align-items-center g-4">
+        <div className="col-12 col-lg-6 p-4 p-lg-5 order-2 order-lg-1">
           <h1>{productName}</h1>
           <p>{productDesription}</p>
           <div>
-            <Link
-              to={learnMore}
-              style={{ marginLeft: "50px", textDecoration: "none" }}
+            <a
+              href={learnMore || "/products"}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noreferrer" : undefined}
+              style={{ textDecoration: "none" }}
             >
               Learn More&nbsp;
-              <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
-            </Link>
+              <i className="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
-        <div className="col-6">
-          <img src={imageURL} alt={productName} />
+        <div className="col-12 col-lg-6 text-center order-1 order-lg-2">
+          <img src={imageURL} alt={productName} className="img-fluid" />
         </div>
       </div>
     </div>

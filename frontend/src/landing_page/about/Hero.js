@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
 
 function Hero() {
   return (
@@ -13,10 +12,10 @@ function Hero() {
       </div>
 
       <div
-        className="row p-5 mt-5 border-top text-muted"
-        style={{ lineHeight: "1.8", fontSize: "1.2em" }}
+        className="row p-4 p-lg-5 mt-5 border-top text-muted g-4"
+        style={{ lineHeight: "1.8", fontSize: "1.1em" }}
       >
-        <div className="col-6 p-5">
+        <div className="col-12 col-lg-6 p-3 p-lg-5">
           <p>
             We kick-started operations on the 15th of August, 2010 with the goal
             of breaking all barriers that traders and investors face in India in
@@ -34,15 +33,20 @@ function Hero() {
             all Indian retail trading volumes.
           </p>
         </div>
-        <div className="col-6 p-5">
+        <div className="col-12 col-lg-6 p-3 p-lg-5">
           <p>
             In addition, we run a number of popular open online educational and
             community initiatives to empower retail traders and investors.
           </p>
           <p>
-            <Link to="" style={{ textDecoration: "none" }}>
+            <a
+              href="https://rainmatter.com/"
+              target="_blank"
+              rel="noreferrer"
+              style={{ textDecoration: "none" }}
+            >
               Rainmatter
-            </Link>
+            </a>
             , our fintech fund and incubator, has invested in several fintech
             startups with the goal of growing the Indian capital markets.
           </p>

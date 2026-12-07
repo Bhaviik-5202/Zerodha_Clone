@@ -9,7 +9,7 @@ function Footer() {
         <div className="footer-grid">
           <div>
             <img
-              src="media/logo.svg"
+              src="/media/logo.svg"
               alt="Zerodha Logo"
               className="footer-logo"
             />
@@ -34,20 +34,28 @@ function Footer() {
             </div>
 
             <div className="app-badges">
-              <Link to="https://play.google.com/store/apps/details?id=com.zerodha.kite3&hl=en&pli=1" target="_blank">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.zerodha.kite3&hl=en&pli=1"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <img
-                  src="media/googlePlayBadge.svg"
+                  src="/media/googlePlayBadge.svg"
                   alt="Get it on Google Play"
-                  className="app-badges"
+                  className="app-badge-img"
                 />
-              </Link>
-              <Link to="https://apps.apple.com/in/app/kite-zerodha/id1449453802" target="_blank">
+              </a>
+              <a
+                href="https://apps.apple.com/in/app/kite-zerodha/id1449453802"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <img
-                  src="media/appstoreBadge.svg"
+                  src="/media/appstoreBadge.svg"
                   alt="Download on the App Store"
-                  className="app-badges"
+                  className="app-badge-img"
                 />
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -55,28 +63,28 @@ function Footer() {
             <h5>Company</h5>
             <ul className="footer-links">
               <li>
-                <Link to="#">About</Link>
+                <Link to="/about">About</Link>
               </li>
               <li>
-                <Link to="#">Philosophy</Link>
+                <Link to="/about">Philosophy</Link>
               </li>
               <li>
-                <Link to="#">Press & media</Link>
+                <a href="https://zerodha.com/media" target="_blank" rel="noreferrer">Press &amp; media</a>
               </li>
               <li>
-                <Link to="#">Careers</Link>
+                <a href="https://careers.zerodha.com/" target="_blank" rel="noreferrer">Careers</a>
               </li>
               <li>
-                <Link to="#">Zerodha Cares (CSR)</Link>
+                <a href="https://zerodha.com/cares" target="_blank" rel="noreferrer">Zerodha Cares (CSR)</a>
               </li>
               <li>
-                <Link to="#">Zerodha.tech</Link>
+                <a href="https://zerodha.tech/" target="_blank" rel="noreferrer">Zerodha.tech</a>
               </li>
               <li>
-                <Link to="#">Open source</Link>
+                <a href="https://zerodha.com/open-source" target="_blank" rel="noreferrer">Open source</a>
               </li>
               <li>
-                <Link to="#">Referral program</Link>
+                <Link to="/signup">Referral program</Link>
               </li>
             </ul>
           </div>
@@ -85,28 +93,28 @@ function Footer() {
             <h5>Support</h5>
             <ul className="footer-links">
               <li>
-                <Link to="#">Contact us</Link>
+                <Link to="/support">Contact us</Link>
               </li>
               <li>
-                <Link to="#">Support portal</Link>
+                <Link to="/support">Support portal</Link>
               </li>
               <li>
-                <Link to="#">How to file a complaint?</Link>
+                <Link to="/support">How to file a complaint?</Link>
               </li>
               <li>
-                <Link to="#">Status of your complaints</Link>
+                <Link to="/support">Status of your complaints</Link>
               </li>
               <li>
-                <Link to="#">Bulletin</Link>
+                <a href="https://zerodha.com/marketintel/bulletin/" target="_blank" rel="noreferrer">Bulletin</a>
               </li>
               <li>
-                <Link to="#">Circular</Link>
+                <a href="https://zerodha.com/marketintel/circulars/" target="_blank" rel="noreferrer">Circular</a>
               </li>
               <li>
-                <Link to="#">Z-Connect blog</Link>
+                <a href="https://zerodha.com/z-connect/" target="_blank" rel="noreferrer">Z-Connect blog</a>
               </li>
               <li>
-                <Link to="#">Downloads</Link>
+                <Link to="/products">Downloads</Link>
               </li>
             </ul>
           </div>
@@ -115,28 +123,28 @@ function Footer() {
             <h5>Account</h5>
             <ul className="footer-links">
               <li>
-                <Link to="#">Open demat account</Link>
+                <Link to="/signup">Open demat account</Link>
               </li>
               <li>
-                <Link to="#">Minor demat account</Link>
+                <Link to="/signup">Minor demat account</Link>
               </li>
               <li>
-                <Link to="#">NRI demat account</Link>
+                <Link to="/signup">NRI demat account</Link>
               </li>
               <li>
-                <Link to="#">HUF demat account</Link>
+                <Link to="/signup">HUF demat account</Link>
               </li>
               <li>
-                <Link to="#">Commodity</Link>
+                <Link to="/products">Commodity</Link>
               </li>
               <li>
-                <Link to="#">Dematerialisation</Link>
+                <Link to="/support">Dematerialisation</Link>
               </li>
               <li>
-                <Link to="#">Fund transfer</Link>
+                <Link to="/support">Fund transfer</Link>
               </li>
               <li>
-                <Link to="#">MTF</Link>
+                <Link to="/pricing">MTF</Link>
               </li>
             </ul>
           </div>
@@ -145,28 +153,28 @@ function Footer() {
             <h5>Quick links</h5>
             <ul className="footer-links">
               <li>
-                <Link to="#">Upcoming IPOs</Link>
+                <Link to="/products">Upcoming IPOs</Link>
               </li>
               <li>
-                <Link to="#">Brokerage charges</Link>
+                <Link to="/pricing">Brokerage charges</Link>
               </li>
               <li>
-                <Link to="#">Market holidays</Link>
+                <a href="https://zerodha.com/marketintel/holiday-calendar/" target="_blank" rel="noreferrer">Market holidays</a>
               </li>
               <li>
-                <Link to="#">Economic calendar</Link>
+                <a href="https://zerodha.com/markets/" target="_blank" rel="noreferrer">Economic calendar</a>
               </li>
               <li>
-                <Link to="#">Calculators</Link>
+                <Link to="/pricing">Calculators</Link>
               </li>
               <li>
-                <Link to="#">Markets</Link>
+                <a href="https://zerodha.com/markets/" target="_blank" rel="noreferrer">Markets</a>
               </li>
               <li>
-                <Link to="#">Sectors</Link>
+                <Link to="/products">Sectors</Link>
               </li>
               <li>
-                <Link to="#">Gift Nifty</Link>
+                <a href="https://zerodha.com/markets/" target="_blank" rel="noreferrer">Gift Nifty</a>
               </li>
             </ul>
           </div>

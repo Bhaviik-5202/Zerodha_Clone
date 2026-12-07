@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 const { UserModel } = require("../model/UserModel");
+const { seedDatabase } = require("../utils/seedDatabase");
 
 async function migratePasswords() {
   try {
@@ -15,7 +16,6 @@ async function migratePasswords() {
         );
       }
     }
-    console.log("Password migration check completed.");
   } catch (err) {
     console.error("Password migration failed:", err);
   }
@@ -26,6 +26,8 @@ async function connectDB(mongoUri) {
     await mongoose.connect(mongoUri);
     console.log("Connected to MongoDB");
     await migratePasswords();
+    await seedDatabase();
+    console.log("MongoDB seed check completed.");
   } catch (error) {
     console.error("MongoDB connection failed:", error.message);
     process.exit(1);

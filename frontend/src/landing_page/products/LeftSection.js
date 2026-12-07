@@ -1,5 +1,18 @@
 import React from "react";
-import { Link } from "react-router-dom";
+
+function ActionLink({ href, children, style }) {
+  const isExternal = href && href.startsWith("http");
+  return (
+    <a
+      href={href || "/signup"}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noreferrer" : undefined}
+      style={style}
+    >
+      {children}
+    </a>
+  );
+}
 
 function LeftSection({
   imageURL,
@@ -12,39 +25,30 @@ function LeftSection({
 }) {
   return (
     <div className="container mt-5">
-      <div className="row">
-        <div className="col-6">
-          <img src={imageURL} alt={productName} />
+      <div className="row align-items-center g-4">
+        <div className="col-12 col-lg-6 text-center">
+          <img src={imageURL} alt={productName} className="img-fluid" />
         </div>
-        <div className="col-6 p-5 mt-5">
+        <div className="col-12 col-lg-6 p-4 p-lg-5">
           <h1>{productName}</h1>
           <p>{productDesription}</p>
-          <div>
-            <Link
-              to={tryDemo}
-              style={{ marginLeft: "50px", textDecoration: "none" }}
-            >
+          <div className="d-flex flex-wrap gap-4">
+            <ActionLink href={tryDemo} style={{ textDecoration: "none" }}>
               Try Demo&nbsp;
-              <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
-            </Link>
-            <Link
-              to={learnMore}
-              style={{ marginLeft: "50px", textDecoration: "none" }}
-            >
+              <i className="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+            </ActionLink>
+            <ActionLink href={learnMore} style={{ textDecoration: "none" }}>
               Learn More&nbsp;
-              <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
-            </Link>
+              <i className="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+            </ActionLink>
           </div>
-          <div className="mt-3">
-            <Link to={googlePlay}>
-              <img src="media/googlePlayBadge.svg" />
-            </Link>
-            <Link to={appStore} style={{ textDecoration: "none" }}>
-              <img
-                src="media/appstoreBadge.svg"
-                style={{ marginLeft: "50px" }}
-              />
-            </Link>
+          <div className="mt-4 d-flex flex-wrap gap-4 align-items-center">
+            <a href={googlePlay} target="_blank" rel="noreferrer">
+              <img src="/media/googlePlayBadge.svg" alt="Get it on Google Play" />
+            </a>
+            <a href={appStore} target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
+              <img src="/media/appstoreBadge.svg" alt="Download on the App Store" />
+            </a>
           </div>
         </div>
       </div>

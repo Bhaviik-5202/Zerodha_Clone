@@ -1,199 +1,218 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
 
-function CreateTicket() {
+const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
+
+function CreateTicket({
+  searchQuery,
+  tickets,
+  showTracker,
+  onCloseTracker,
+  onCreateTicket,
+}) {
+  const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedTopic, setSelectedTopic] = useState(null);
+  const [subject, setSubject] = useState("");
+  const [details, setDetails] = useState("");
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/support/categories`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setCategories(data);
+        }
+      })
+      .catch(() => {
+        // leave empty if backend is offline
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  const q = searchQuery.trim().toLowerCase();
+
+  const filteredCategories = categories
+    .map((cat) => {
+      const matchingTopics = q
+        ? (cat.topics || []).filter(
+            (t) =>
+              t.toLowerCase().includes(q) ||
+              cat.title.toLowerCase().includes(q)
+          )
+        : cat.topics || [];
+      return { ...cat, topics: matchingTopics };
+    })
+    .filter((cat) => cat.topics.length > 0);
+
+  const handleOpenTopic = (category, topic) => {
+    setSelectedTopic({ category, topic });
+    setSubject(`${category}: ${topic}`);
+    setDetails("");
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!subject.trim() || !details.trim()) return;
+    onCreateTicket({
+      category: selectedTopic.category,
+      topic: selectedTopic.topic,
+      subject: subject.trim(),
+      details: details.trim(),
+    });
+    setSelectedTopic(null);
+  };
+
   return (
     <div className="container py-5">
+      {showTracker && (
+        <div className="card border p-4 mb-5 rounded-3 bg-light">
+          <div className="d-flex justify-content-between align-items-center mb-3">
+            <h4 className="fs-5 fw-semibold mb-0">
+              My Support Tickets ({tickets.length})
+            </h4>
+            <button
+              type="button"
+              className="btn btn-sm btn-outline-secondary"
+              onClick={onCloseTracker}
+            >
+              Close
+            </button>
+          </div>
+          {tickets.length === 0 ? (
+            <p className="text-muted mb-0 small">
+              No tickets raised yet. Select any topic below to create a ticket.
+            </p>
+          ) : (
+            <div className="d-flex flex-column gap-2">
+              {tickets.map((t) => (
+                <div
+                  key={t.id}
+                  className="bg-white border rounded p-3 d-flex justify-content-between align-items-start gap-3"
+                >
+                  <div>
+                    <div className="fw-semibold text-dark small">
+                      {t.id} — {t.subject}
+                    </div>
+                    <div className="text-muted small mt-1">{t.details}</div>
+                  </div>
+                  <div className="text-end">
+                    <span className="badge bg-success">{t.status}</span>
+                    <div className="text-muted" style={{ fontSize: "0.75rem" }}>
+                      {t.createdAt}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="text-center mb-5">
         <h2 className="fs-3 fw-semibold text-dark">
           To create a ticket, select a relevant topic
         </h2>
         <p className="text-muted">
-          Browse by category to find step-by-step help articles and documentation
+          {q
+            ? `Showing topics matching "${searchQuery}"`
+            : "Browse by category to raise a support request"}
         </p>
       </div>
 
-      <div className="row g-4">
-        {/* Account Opening Card */}
-        <div className="col-lg-4 col-md-6 col-12">
-          <div className="support-card h-100">
-            <h4 className="fs-5 fw-bold text-dark mb-4 d-flex align-items-center">
-              <i className="fa-solid fa-circle-user text-primary me-2"></i>
-              Account Opening
-            </h4>
-            <div className="d-flex flex-column">
-              <Link to="/online-account-opening" className="support-link">
-                Resident individual
-              </Link>
-              <Link to="/offline-account-opening" className="support-link">
-                Minor
-              </Link>
-              <Link to="/company-partnership-huf-account" className="support-link">
-                Non Resident Indian (NRI)
-              </Link>
-              <Link to="/account-opening" className="support-link">
-                Company, Partnership, HUF and LLP
-              </Link>
-              <Link to="/nri-account-opening" className="support-link">
-                Glossary
-              </Link>
-              <Link to="/charges-at-zerodha" className="support-link">
-                Charges at Zerodha
-              </Link>
-            </div>
-          </div>
+      {loading ? (
+        <div className="text-center py-5 text-muted">
+          Loading support topics...
         </div>
+      ) : filteredCategories.length === 0 ? (
+        <div className="text-center py-5 text-muted">
+          No help topics matched your search. Try another keyword.
+        </div>
+      ) : (
+        <div className="row g-4">
+          {filteredCategories.map((cat) => (
+            <div key={cat._id || cat.title} className="col-lg-4 col-md-6 col-12">
+              <div className="support-card h-100">
+                <h4 className="fs-5 fw-bold text-dark mb-4 d-flex align-items-center">
+                  <i className={`${cat.icon} text-primary me-2`}></i>
+                  {cat.title}
+                </h4>
+                <div className="d-flex flex-column align-items-start">
+                  {cat.topics.map((topic) => (
+                    <button
+                      key={topic}
+                      type="button"
+                      onClick={() => handleOpenTopic(cat.title, topic)}
+                      className="support-link btn btn-link p-0 text-start border-0"
+                    >
+                      {topic}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
-        {/* Your Zerodha Account Card */}
-        <div className="col-lg-4 col-md-6 col-12">
-          <div className="support-card h-100">
-            <h4 className="fs-5 fw-bold text-dark mb-4 d-flex align-items-center">
-              <i className="fa-regular fa-user text-primary me-2"></i>
-              Your Zerodha Account
-            </h4>
-            <div className="d-flex flex-column">
-              <Link to="/online-account-opening" className="support-link">
-                Your Profile
-              </Link>
-              <Link to="" className="support-link">
-                OfAccount modification
-              </Link>
-              <Link to="" className="support-link">
-                Company, Partnership and HUF Account
-              </Link>
-              <Link to="" className="support-link">
-                Client Master Report (CMR) and Depository Participant (DP)
-              </Link>
-              <Link to="" className="support-link">
-                Nomination
-              </Link>
-              <Link to="" className="support-link">
-                Transfer and conversion of securities
-              </Link>
+      {selectedTopic && (
+        <div
+          className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3"
+          style={{ backgroundColor: "rgba(0,0,0,0.45)", zIndex: 1050 }}
+          onClick={() => setSelectedTopic(null)}
+        >
+          <div
+            className="bg-white rounded-3 p-4 shadow-lg"
+            style={{ maxWidth: "480px", width: "100%" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="d-flex justify-content-between align-items-center mb-3">
+              <h5 className="mb-0">Create Support Ticket</h5>
+              <button
+                type="button"
+                className="btn-close"
+                onClick={() => setSelectedTopic(null)}
+              ></button>
             </div>
+            <form onSubmit={handleSubmit}>
+              <div className="mb-3">
+                <label className="form-label small fw-semibold">Subject</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="mb-3">
+                <label className="form-label small fw-semibold">
+                  Describe your issue
+                </label>
+                <textarea
+                  rows="4"
+                  className="form-control"
+                  placeholder="Provide details so our support team can assist you..."
+                  value={details}
+                  onChange={(e) => setDetails(e.target.value)}
+                  required
+                ></textarea>
+              </div>
+              <div className="d-flex justify-content-end gap-2">
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary"
+                  onClick={() => setSelectedTopic(null)}
+                >
+                  Cancel
+                </button>
+                <button type="submit" className="btn btn-primary">
+                  Submit Ticket
+                </button>
+              </div>
+            </form>
           </div>
         </div>
-
-        {/* Kite Card */}
-        <div className="col-lg-4 col-md-6 col-12">
-          <div className="support-card h-100">
-            <h4 className="fs-5 fw-bold text-dark mb-4 d-flex align-items-center">
-              <i className="fa-solid fa-paper-plane text-primary me-2"></i>
-              Kite
-            </h4>
-            <div className="d-flex flex-column">
-              <Link to="" className="support-link">
-                IPO
-              </Link>
-              <Link to="" className="support-link">
-                Trading FAQs
-              </Link>
-              <Link to="" className="support-link">
-                Margin Trading Facility (MTF) and Margins
-              </Link>
-              <Link to="" className="support-link">
-                Charts and orders
-              </Link>
-              <Link to="" className="support-link">
-                Alerts and Nudges
-              </Link>
-              <Link to="" className="support-link">
-                General
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Funds Card */}
-        <div className="col-lg-4 col-md-6 col-12">
-          <div className="support-card h-100">
-            <h4 className="fs-5 fw-bold text-dark mb-4 d-flex align-items-center">
-              <i className="fa-solid fa-wallet text-primary me-2"></i>
-              Funds
-            </h4>
-            <div className="d-flex flex-column">
-              <Link to="" className="support-link">
-                Add money
-              </Link>
-              <Link to="" className="support-link">
-                Withdraw money
-              </Link>
-              <Link to="" className="support-link">
-                Add bank accounts
-              </Link>
-              <Link to="" className="support-link">
-                eMandates
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Coin Card */}
-        <div className="col-lg-4 col-md-6 col-12">
-          <div className="support-card h-100">
-            <h4 className="fs-5 fw-bold text-dark mb-4 d-flex align-items-center">
-              <i className="fa-solid fa-coins text-primary me-2"></i>
-              Coin
-            </h4>
-            <div className="d-flex flex-column">
-              <Link to="" className="support-link">
-                Mutual funds
-              </Link>
-              <Link to="" className="support-link">
-                Offline Account Opening
-              </Link>
-              <Link to="" className="support-link">
-                National Pension Scheme (NPS)
-              </Link>
-              <Link to="" className="support-link">
-                Fixed Deposit (FD)
-              </Link>
-              <Link to="" className="support-link">
-                Features on Coin
-              </Link>
-              <Link to="" className="support-link">
-                Payments and Orders
-              </Link>
-              <Link to="" className="support-link">
-                General
-              </Link>
-              <Link to="" className="support-link">
-                Getting Started
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Console Card */}
-        <div className="col-lg-4 col-md-6 col-12">
-          <div className="support-card h-100">
-            <h4 className="fs-5 fw-bold text-dark mb-4 d-flex align-items-center">
-              <i className="fa-solid fa-desktop text-primary me-2"></i>
-              Console
-            </h4>
-            <div className="d-flex flex-column">
-              <Link to="" className="support-link">
-                Portfolio
-              </Link>
-              <Link to="" className="support-link">
-                Corporate actions
-              </Link>
-              <Link to="" className="support-link">
-                Funds statement
-              </Link>
-              <Link to="" className="support-link">
-                Reports
-              </Link>
-              <Link to="" className="support-link">
-                Profile
-              </Link>
-              <Link to="" className="support-link">
-                Segments
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
+      )}
     </div>
   );
 }

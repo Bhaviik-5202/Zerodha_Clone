@@ -75,9 +75,28 @@ function Team() {
           </p>
           <p>Playing basketball is his zen.</p>
           <p className="mb-0">
-            Connect on <Link to="" className="text-primary text-decoration-none">Homepage</Link> /{" "}
-            <Link to="" className="text-primary text-decoration-none">TradingQ&amp;A</Link> /{" "}
-            <Link to="" className="text-primary text-decoration-none">Twitter</Link>
+            Connect on{" "}
+            <Link to="/" className="text-primary text-decoration-none">
+              Homepage
+            </Link>{" "}
+            /{" "}
+            <a
+              href="https://tradingqna.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-primary text-decoration-none"
+            >
+              TradingQ&amp;A
+            </a>{" "}
+            /{" "}
+            <a
+              href="https://x.com/Nithin0dha"
+              target="_blank"
+              rel="noreferrer"
+              className="text-primary text-decoration-none"
+            >
+              Twitter
+            </a>
           </p>
         </div>
       </div>

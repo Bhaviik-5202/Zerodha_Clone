@@ -1,19 +1,19 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
+import React, { useEffect, useState, useContext } from "react";
+import { api } from "../api/client";
+import GeneralContext from "./GeneralContext";
 
 const Positions = () => {
   const [positions, setPositions] = useState([]);
+  const { refreshKey } = useContext(GeneralContext);
 
   useEffect(() => {
-    axios
-      .get(`${API_BASE_URL}/allPositions`)
-      .then((res) => setPositions(res.data))
+    api
+      .get("/allPositions")
+      .then((res) => setPositions(Array.isArray(res.data) ? res.data : []))
       .catch((err) => {
         console.error("Failed to fetch positions:", err);
       });
-  }, []);
+  }, [refreshKey]);
 
   return (
     <>

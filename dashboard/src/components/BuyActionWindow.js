@@ -1,15 +1,17 @@
 import React, { useState, useContext } from "react";
-import axios from "axios";
 
 import GeneralContext from "./GeneralContext";
+import { api } from "../api/client";
 import "./BuyActionWindow.css";
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
-
-const BuyActionWindow = ({ uid, mode = "BUY" }) => {
+const BuyActionWindow = ({ uid, mode = "BUY", initialPrice = 100 }) => {
   const [stockQuantity, setStockQuantity] = useState(1);
-  const [stockPrice, setStockPrice] = useState(100.0);
+  const [stockPrice, setStockPrice] = useState(initialPrice);
   const [currentMode, setCurrentMode] = useState(mode);
+  const [product, setProduct] = useState("CNC");
+  const [orderType, setOrderType] = useState("MARKET");
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const generalContext = useContext(GeneralContext);
 
   const marginRequired = (
@@ -18,24 +20,28 @@ const BuyActionWindow = ({ uid, mode = "BUY" }) => {
 
   const handleOrderClick = async (event) => {
     event.preventDefault();
+    setErrorMessage("");
+    setSubmitting(true);
 
     try {
-      await axios.post(`${API_BASE_URL}/newOrder`, {
+      await api.post("/newOrder", {
         name: uid,
-        qty: Number(stockQuantity) || 1,
-        price: Number(stockPrice) || 0,
+        qty: Number(stockQuantity),
+        price: Number(stockPrice),
         mode: currentMode,
+        product,
+        orderType,
       });
 
-      console.log(`${currentMode} order placed successfully`);
+      generalContext.triggerRefresh();
       generalContext.closeBuyWindow();
     } catch (err) {
-      console.error("Error placing order:", err);
-      alert(
+      setErrorMessage(
         err.response?.data?.message ||
-          err.response?.data ||
-          "Failed to place order. Please try again."
+          "Failed to place order. Please check your inputs and funds."
       );
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -60,45 +66,79 @@ const BuyActionWindow = ({ uid, mode = "BUY" }) => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          marginBottom: "15px",
+          marginBottom: "12px",
         }}
       >
         <h4 style={{ margin: 0, fontSize: "1.1rem" }}>
           {currentMode} {uid}
         </h4>
         <div style={{ display: "flex", gap: "6px" }}>
-          <button
-            type="button"
-            onClick={() => setCurrentMode("BUY")}
-            style={{
-              padding: "3px 10px",
-              border: "none",
-              borderRadius: "3px",
-              fontSize: "0.8rem",
-              fontWeight: "600",
-              cursor: "pointer",
-              backgroundColor: isBuy ? "#4184f3" : "#f1f1f1",
-              color: isBuy ? "#fff" : "#666",
-            }}
-          >
-            BUY
-          </button>
-          <button
-            type="button"
-            onClick={() => setCurrentMode("SELL")}
-            style={{
-              padding: "3px 10px",
-              border: "none",
-              borderRadius: "3px",
-              fontSize: "0.8rem",
-              fontWeight: "600",
-              cursor: "pointer",
-              backgroundColor: !isBuy ? "#df514c" : "#f1f1f1",
-              color: !isBuy ? "#fff" : "#666",
-            }}
-          >
-            SELL
-          </button>
+          {["BUY", "SELL"].map((m) => (
+            <button
+              key={m}
+              type="button"
+              onClick={() => {
+                setCurrentMode(m);
+                setErrorMessage("");
+              }}
+              style={{
+                padding: "3px 10px",
+                border: "none",
+                borderRadius: "3px",
+                fontSize: "0.8rem",
+                fontWeight: "600",
+                cursor: "pointer",
+                backgroundColor:
+                  currentMode === m
+                    ? m === "BUY"
+                      ? "#4184f3"
+                      : "#df514c"
+                    : "#f1f1f1",
+                color: currentMode === m ? "#fff" : "#666",
+              }}
+            >
+              {m}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          marginBottom: "10px",
+          fontSize: "0.78rem",
+          color: "#555",
+        }}
+      >
+        <div style={{ display: "flex", gap: "10px" }}>
+          {["CNC", "MIS"].map((p) => (
+            <label key={p} style={{ cursor: "pointer" }}>
+              <input
+                type="radio"
+                name="product"
+                checked={product === p}
+                onChange={() => setProduct(p)}
+                style={{ marginRight: "4px" }}
+              />
+              {p === "CNC" ? "Longterm (CNC)" : "Intraday (MIS)"}
+            </label>
+          ))}
+        </div>
+        <div style={{ display: "flex", gap: "10px" }}>
+          {["MARKET", "LIMIT"].map((t) => (
+            <label key={t} style={{ cursor: "pointer" }}>
+              <input
+                type="radio"
+                name="orderType"
+                checked={orderType === t}
+                onChange={() => setOrderType(t)}
+                style={{ marginRight: "4px" }}
+              />
+              {t}
+            </label>
+          ))}
         </div>
       </div>
 
@@ -111,6 +151,7 @@ const BuyActionWindow = ({ uid, mode = "BUY" }) => {
               name="qty"
               id="qty"
               min="1"
+              step="1"
               onChange={(e) => setStockQuantity(e.target.value)}
               value={stockQuantity}
             />
@@ -122,7 +163,7 @@ const BuyActionWindow = ({ uid, mode = "BUY" }) => {
               name="price"
               id="price"
               step="0.05"
-              min="0"
+              min="0.05"
               onChange={(e) => setStockPrice(e.target.value)}
               value={stockPrice}
             />
@@ -130,19 +171,36 @@ const BuyActionWindow = ({ uid, mode = "BUY" }) => {
         </div>
       </div>
 
+      {errorMessage && (
+        <div
+          style={{
+            margin: "0 20px 10px",
+            padding: "8px 10px",
+            backgroundColor: "#fde8e8",
+            color: "#b91c1c",
+            borderRadius: "3px",
+            fontSize: "0.8rem",
+          }}
+        >
+          {errorMessage}
+        </div>
+      )}
+
       <div className="buttons">
         <span>Margin required ₹{marginRequired}</span>
         <div>
           <button
             type="button"
+            disabled={submitting}
             className={isBuy ? "btn btn-blue" : "btn btn-red"}
             style={{
               backgroundColor: isBuy ? "#4184f3" : "#df514c",
               borderColor: isBuy ? "#4184f3" : "#df514c",
+              opacity: submitting ? 0.7 : 1,
             }}
             onClick={handleOrderClick}
           >
-            {currentMode}
+            {submitting ? "Placing..." : currentMode}
           </button>
           <button
             type="button"

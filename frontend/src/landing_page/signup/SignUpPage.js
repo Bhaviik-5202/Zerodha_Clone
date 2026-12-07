@@ -1,66 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
 const DASHBOARD_URL = process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3002";
-
-
-const FAQS = [
-  {
-    q: "What is a Zerodha account",
-    a: "A Zerodha account is a combined demat and trading account that allows investors to buy, sell, and hold securities digitally."
-  },
-  {
-    q: "What documents are required to open a demat account?",
-    a: (
-      <div>
-        <p>The following documents are required to open a Zerodha account online:</p>
-        <ul>
-          <li>PAN number</li>
-          <li>Aadhaar Card (Linked with a phone number for OTP verification)</li>
-          <li>Cancelled cheque or bank account statement (To link your bank account)</li>
-          <li>Income proof (Required only if you wish to trade in Futures &amp; options)</li>
-        </ul>
-      </div>
-    )
-  },
-  {
-    q: "Is Zerodha account opening free?",
-    a: <p>Yes, It is completely free.</p>
-  },
-  {
-    q: "Are there any AMC (Account Maintenance Charges) for a demat account?",
-    a: (
-      <p>
-        There is no AMC for the first year on all new resident individual accounts opened from June 1, 2026. From the second year, charges depend on the account type.<br />
-        For Basic Services Demat Account (BSDA): Zero charges on holdings up to ₹4 lakh; ₹100/year between ₹4 lakh and ₹10 lakh.<br />
-        For non-Basic Services Demat Account: ₹300 per year + GST.<br />
-        To learn more about BSDA, <a href="https://support.zerodha.com/category/account-opening/online-account-opening/online-account-opening-process/articles/how-to-open-a-basic-service-demat-account-at-zerodha" target="_blank" rel="noreferrer">Click here</a>.
-      </p>
-    )
-  },
-  {
-    q: "Can I open a demat account without a bank account?",
-    a: (
-      <p>
-        To open a demat account, you must have a bank account in your name.<br />
-        If UPI verification is completed successfully, no proof of bank is needed. However, if bank verification fails, you'll need to provide either a cancelled cheque or a bank statement to link your bank account to Zerodha.
-      </p>
-    )
-  },
-  {
-    q: "What is a Basic Services Demat Account (BSDA)?",
-    a: (
-      <p>
-        BSDA is a demat account designed for retail investors with smaller holdings. It automatically applies if you have only one demat account per PAN and holdings of up to ₹10 lakhs in it. You will not be charged any Account Maintenance Charge (AMC) for holdings up to ₹4 lakhs value, and only ₹25/quarter if holdings are between ₹4 lakhs and ₹10 lakhs.
-      </p>
-    )
-  },
-  {
-    q: "Can I open a demat and trading account using the mobile app?",
-    a: <p>Yes, You can open a demat and trading account completely online using the Zerodha Kite mobile app, available on Android and iOS.</p>
-  }
-];
 
 export default function SignUpPage() {
   const [step, setStep] = useState(1);
@@ -76,8 +18,21 @@ export default function SignUpPage() {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const [demoOtpHint, setDemoOtpHint] = useState("");
 
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
+  const [faqs, setFaqs] = useState([]);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/public/faqs`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (Array.isArray(data)) setFaqs(data);
+      })
+      .catch(() => {
+        // leave empty if backend is offline
+      });
+  }, []);
 
   const toggleMode = () => {
     setIsLogin((prev) => !prev);
@@ -90,6 +45,7 @@ export default function SignUpPage() {
     setTermsAccepted(false);
     setErrors({});
     setMessage("");
+    setDemoOtpHint("");
   };
 
   const toggleFaq = (index) => {
@@ -103,24 +59,60 @@ export default function SignUpPage() {
     }
   };
 
-  const handleMobileSubmit = (e) => {
+  const handleMobileSubmit = async (e) => {
     e.preventDefault();
     setErrors({});
+    setMessage("");
     if (mobile.length !== 10) {
       setErrors({ mobile: "Please enter a valid 10-digit mobile number" });
       return;
     }
-    setStep(2);
+
+    setLoading(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/send-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mobile }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to send OTP");
+      }
+      setDemoOtpHint(data.demoOtp || "");
+      setStep(2);
+    } catch (error) {
+      setErrors({ mobile: error.message || "Unable to send OTP" });
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleOtpSubmit = (e) => {
+  const handleOtpSubmit = async (e) => {
     e.preventDefault();
     setErrors({});
     if (otp.length !== 6) {
       setErrors({ otp: "Please enter a valid 6-digit OTP" });
       return;
     }
-    setStep(3);
+
+    setLoading(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/verify-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mobile, otp }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || "Invalid OTP");
+      }
+      setStep(3);
+    } catch (error) {
+      setErrors({ otp: error.message || "Invalid OTP" });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const validateSignupDetails = () => {
@@ -151,6 +143,18 @@ export default function SignUpPage() {
     return Object.keys(tempErrors).length === 0;
   };
 
+  const redirectToDashboard = (data) => {
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("user", JSON.stringify(data.user));
+    const hashParams = new URLSearchParams({
+      token: data.token,
+      user: JSON.stringify(data.user),
+    }).toString();
+    setTimeout(() => {
+      window.location.href = `${DASHBOARD_URL}/#${hashParams}`;
+    }, 800);
+  };
+
   const handleSignupSubmit = async (e) => {
     e.preventDefault();
     setMessage("");
@@ -164,7 +168,7 @@ export default function SignUpPage() {
       const response = await fetch(`${API_BASE_URL}/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password }),
+        body: JSON.stringify({ name, email, password, mobile }),
       });
 
       const data = await response.json();
@@ -173,13 +177,8 @@ export default function SignUpPage() {
         throw new Error(data.message || "Signup failed");
       }
 
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
       setMessage("Signup successful! Redirecting to dashboard...");
-
-      setTimeout(() => {
-        window.location.href = DASHBOARD_URL;
-      }, 1000);
+      redirectToDashboard(data);
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -223,13 +222,8 @@ export default function SignUpPage() {
         throw new Error(data.message || "Login failed");
       }
 
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
       setMessage("Login successful! Redirecting to dashboard...");
-
-      setTimeout(() => {
-        window.location.href = DASHBOARD_URL;
-      }, 1000);
+      redirectToDashboard(data);
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -455,7 +449,9 @@ export default function SignUpPage() {
                         />
                         {errors.otp && <div className="invalid-feedback">{errors.otp}</div>}
                         <div className="form-text text-muted small mt-1">
-                          Hint: Enter any 6 digits to proceed.
+                          {demoOtpHint
+                            ? `Demo OTP from server: ${demoOtpHint}`
+                            : "Enter the 6-digit verification code sent by the server."}
                         </div>
                       </div>
 
@@ -759,6 +755,37 @@ export default function SignUpPage() {
               </p>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div className="container py-5 my-4 border-top">
+        <h3 className="text-center fw-normal text-dark mb-4 fs-3">FAQs</h3>
+        <div className="mx-auto" style={{ maxWidth: "820px" }}>
+          {faqs.length === 0 ? (
+            <p className="text-center text-muted small">
+              FAQs will appear once connected to the backend database.
+            </p>
+          ) : (
+            faqs.map((item, idx) => (
+              <div key={item._id || item.question} className="border-bottom py-3">
+                <button
+                  type="button"
+                  onClick={() => toggleFaq(idx)}
+                  className="btn btn-link w-100 text-start text-decoration-none d-flex justify-content-between align-items-center p-0 text-dark fw-medium"
+                >
+                  <span>{item.question}</span>
+                  <i
+                    className={`fa-solid ${
+                      openFaqIndex === idx ? "fa-chevron-up" : "fa-chevron-down"
+                    } small text-muted`}
+                  ></i>
+                </button>
+                {openFaqIndex === idx && (
+                  <div className="mt-2 text-muted small">{item.answer}</div>
+                )}
+              </div>
+            ))
+          )}
         </div>
       </div>
 

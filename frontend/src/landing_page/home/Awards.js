@@ -3,11 +3,11 @@ import React from "react";
 function Awards() {
   return (
     <div className="container mt-5">
-      <div className="row">
-        <div className="col-6 p-5">
-          <img src="media/largestBroker.svg" />
+      <div className="row align-items-center">
+        <div className="col-12 col-lg-6 p-4 p-lg-5 text-center">
+          <img src="/media/largestBroker.svg" alt="Largest stock broker in India" className="img-fluid" />
         </div>
-        <div className="col-6 p-5 mt-5">
+        <div className="col-12 col-lg-6 p-4 p-lg-5 mt-3 mt-lg-5">
           <h1>Largest stock broker in India</h1>
           <p className="mb-5">
             2+ million Zerodha clients contribute to over 15% of all retail
@@ -41,7 +41,7 @@ function Awards() {
               </ul>
             </div>
           </div>
-          <img src="media/pressLogos.png" style={{ width: "90%" }} />
+          <img src="/media/pressLogos.png" alt="Press coverage logos" style={{ width: "90%" }} />
         </div>
       </div>
     </div>

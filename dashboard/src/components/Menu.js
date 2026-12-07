@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { FRONTEND_URL } from "../api/client";
 
 const Menu = () => {
   const location = useLocation();
@@ -29,7 +30,7 @@ const Menu = () => {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-    window.location.href = "http://localhost:3000/signup";
+    window.location.href = `${FRONTEND_URL}/signup`;
   };
 
   const isActive = (path) => {
