@@ -11,9 +11,9 @@ function Hero() {
         </h5>
         <p className="mt-3 mb-5">
           Check out our{" "}
-          <Link to="" style={{ textDecoration: "none" }}>
+          <Link to="/products" style={{ textDecoration: "none" }}>
             investment offerings{" "}
-            <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
+            <i className="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
           </Link>
         </p>
       </div>

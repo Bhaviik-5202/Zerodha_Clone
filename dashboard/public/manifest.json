@@ -1,0 +1,15 @@
+{
+  "short_name": "Kite",
+  "name": "Kite by Zerodha",
+  "icons": [
+    {
+      "src": "kite-logo.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#f6461a",
+  "background_color": "#ffffff"
+}

@@ -1,13 +1,13 @@
 import React from "react";
 
-function RightSection({ imageURL, productName, productDesription, learnMore }) {
+function RightSection({ imageURL, productName, productDescription, learnMore }) {
   const isExternal = learnMore && learnMore.startsWith("http");
   return (
     <div className="container mt-5">
       <div className="row align-items-center g-4">
         <div className="col-12 col-lg-6 p-4 p-lg-5 order-2 order-lg-1">
           <h1>{productName}</h1>
-          <p>{productDesription}</p>
+          <p>{productDescription}</p>
           <div>
             <a
               href={learnMore || "/products"}

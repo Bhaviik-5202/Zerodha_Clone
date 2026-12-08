@@ -1,7 +1,6 @@
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-
-const DASHBOARD_URL = process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3002";
+import { DASHBOARD_URL } from "../config";
 
 function Navbar() {
   const location = useLocation();

@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
-const DASHBOARD_URL = process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3002";
+import { API_BASE_URL, DASHBOARD_URL } from '../../config';
 
 function Stats() {
   const [liveStats, setLiveStats] = useState(null);

@@ -28,7 +28,7 @@ const sendOtp = async (req, res) => {
 
     return res.json({
       message: `OTP sent to +91 ${mobile}`,
-      demoOtp: otp,
+      ...(process.env.NODE_ENV !== "production" ? { demoOtp: otp } : {}),
     });
   } catch (error) {
     console.error("Error sending OTP:", error);
@@ -104,7 +104,16 @@ const signup = async (req, res) => {
       return res.status(400).json({ message: "All fields are required" });
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedEmail = String(email).trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return res.status(400).json({ message: "Please provide a valid email address" });
+    }
+    if (String(password).length < 6) {
+      return res
+        .status(400)
+        .json({ message: "Password must be at least 6 characters long" });
+    }
+
     const existingUser = await UserModel.findOne({ email: normalizedEmail });
     if (existingUser) {
       return res.status(409).json({ message: "User already exists" });

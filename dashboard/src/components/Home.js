@@ -60,7 +60,7 @@ const Home = () => {
           }}
         >
           <img
-            src="logo.png"
+            src="/kite-logo.svg"
             alt="Kite Logo"
             style={{ width: "48px", marginBottom: "16px" }}
           />

@@ -1,9 +1,11 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Link, Routes, Route } from "react-router-dom";
 import "@testing-library/jest-dom";
 import SignUpPage from "../landing_page/signup/SignUpPage";
 import SupportPage from "../landing_page/support/SupportPage";
+import ProductsHero from "../landing_page/products/Hero";
+import ScrollToTop from "../landing_page/ScrollToTop";
 
 describe("SignUpPage Flow", () => {
   beforeEach(() => {
@@ -144,5 +146,53 @@ describe("SupportPage Flow", () => {
     expect(
       screen.getByText(/Need help updating nominee details\./i)
     ).toBeInTheDocument();
+  });
+});
+
+describe("ScrollToTop Navigation", () => {
+  test("resets window scroll to top (0, 0) on route navigation", () => {
+    window.scrollTo = jest.fn();
+    document.documentElement.scrollTop = 450;
+
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <ScrollToTop />
+        <Routes>
+          <Route
+            path="/"
+            element={<Link to="/pricing">See Pricing</Link>}
+          />
+          <Route path="/pricing" element={<div>Pricing Page</div>} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    window.scrollTo.mockClear();
+    document.documentElement.scrollTop = 600;
+
+    fireEvent.click(screen.getByRole("link", { name: /See Pricing/i }));
+
+    expect(screen.getByText("Pricing Page")).toBeInTheDocument();
+    expect(window.scrollTo).toHaveBeenCalled();
+    expect(document.documentElement.scrollTop).toBe(0);
+  });
+
+  test("Products Hero investment offerings link navigates to /products", () => {
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <Routes>
+          <Route path="/" element={<ProductsHero />} />
+          <Route path="/products" element={<div>Products Destination</div>} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const offeringsLink = screen.getByRole("link", {
+      name: /investment offerings/i,
+    });
+    expect(offeringsLink).toHaveAttribute("href", "/products");
+
+    fireEvent.click(offeringsLink);
+    expect(screen.getByText("Products Destination")).toBeInTheDocument();
   });
 });

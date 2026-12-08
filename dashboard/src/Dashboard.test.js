@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useRef } from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Link, Routes, Route } from "react-router-dom";
 import "@testing-library/jest-dom";
 
 jest.mock("./api/client", () => ({
@@ -16,6 +16,7 @@ import Home from "./components/Home";
 import BuyActionWindow from "./components/BuyActionWindow";
 import Funds from "./components/Funds";
 import Apps from "./components/Apps";
+import ScrollToTop from "./components/ScrollToTop";
 import { api } from "./api/client";
 
 describe("Dashboard Components", () => {
@@ -85,5 +86,37 @@ describe("Dashboard Components", () => {
     });
     expect(screen.getByText("Coin")).toBeInTheDocument();
     expect(screen.getByText("Varsity")).toBeInTheDocument();
+  });
+
+  test("ScrollToTop resets dashboard content container scrollTop on route change", () => {
+    window.scrollTo = jest.fn();
+
+    function TestWrapper() {
+      const contentRef = useRef(null);
+      return (
+        <div>
+          <ScrollToTop containerRef={contentRef} />
+          <div className="content" data-testid="dash-content" ref={contentRef}>
+            <Routes>
+              <Route path="/" element={<Link to="/orders">Orders</Link>} />
+              <Route path="/orders" element={<div>Orders View</div>} />
+            </Routes>
+          </div>
+        </div>
+      );
+    }
+
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <TestWrapper />
+      </MemoryRouter>
+    );
+
+    const contentEl = screen.getByTestId("dash-content");
+    contentEl.scrollTop = 320;
+    fireEvent.click(screen.getByRole("link", { name: "Orders" }));
+
+    expect(screen.getByText("Orders View")).toBeInTheDocument();
+    expect(contentEl.scrollTop).toBe(0);
   });
 });

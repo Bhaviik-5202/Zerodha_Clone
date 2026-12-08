@@ -1,14 +1,10 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect, useContext, useMemo } from "react";
 import { api } from "../api/client";
 import GeneralContext from "./GeneralContext";
-
-function formatCompactINR(value) {
-  const num = Number(value) || 0;
-  if (Math.abs(num) >= 1000) {
-    return `${(num / 1000).toFixed(2)}k`;
-  }
-  return num.toFixed(2);
-}
+import {
+  computeHoldingsMetrics,
+  formatCompactINR,
+} from "../utils/portfolioMath";
 
 const Summary = () => {
   const [userName, setUserName] = useState("User");
@@ -47,20 +43,8 @@ const Summary = () => {
       });
   }, [refreshKey]);
 
-  const totalInvestment = holdings.reduce(
-    (acc, stock) => acc + (stock.avg || 0) * (stock.qty || 0),
-    0
-  );
-  const currentValue = holdings.reduce(
-    (acc, stock) => acc + (stock.price || 0) * (stock.qty || 0),
-    0
-  );
-  const totalPL = currentValue - totalInvestment;
-  const plPercentage =
-    totalInvestment > 0
-      ? ((totalPL / totalInvestment) * 100).toFixed(2)
-      : "0.00";
-  const isOverallProfit = totalPL >= 0;
+  const { totalInvestment, currentValue, totalPL, plPercentage, isOverallProfit } =
+    useMemo(() => computeHoldingsMetrics(holdings), [holdings]);
 
   return (
     <>
@@ -109,7 +93,7 @@ const Summary = () => {
                 {plPercentage}%
               </small>
             </h3>
-            <p>P&L</p>
+            <p>P&amp;L</p>
           </div>
           <hr />
 

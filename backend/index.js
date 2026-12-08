@@ -11,7 +11,11 @@ const mongoUri = process.env.MONGO_URL;
 
 const app = express();
 
-app.use(cors());
+const corsOrigins = process.env.CORS_ORIGINS
+  ? process.env.CORS_ORIGINS.split(",").map((origin) => origin.trim())
+  : true;
+
+app.use(cors({ origin: corsOrigins }));
 app.use(express.json());
 
 app.get("/health", (_req, res) => {

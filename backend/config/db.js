@@ -8,7 +8,6 @@ async function migratePasswords() {
     const users = await UserModel.find({});
     for (const user of users) {
       if (user.password && !user.password.startsWith("$2")) {
-        console.log(`Hashing password for user: ${user.email}`);
         const hash = await bcrypt.hash(user.password, 12);
         await UserModel.updateOne(
           { _id: user._id },
@@ -17,17 +16,21 @@ async function migratePasswords() {
       }
     }
   } catch (err) {
-    console.error("Password migration failed:", err);
+    console.error("Password migration failed:", err.message);
   }
 }
 
 async function connectDB(mongoUri) {
+  if (!mongoUri) {
+    console.error("MONGO_URL environment variable is required.");
+    process.exit(1);
+  }
+
   try {
     await mongoose.connect(mongoUri);
     console.log("Connected to MongoDB");
     await migratePasswords();
     await seedDatabase();
-    console.log("MongoDB seed check completed.");
   } catch (error) {
     console.error("MongoDB connection failed:", error.message);
     process.exit(1);

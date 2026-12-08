@@ -4,6 +4,25 @@ const { PositionsModel } = require("../model/PositionsModel");
 const { WatchlistModel } = require("../model/WatchlistModel");
 const { InstrumentModel } = require("../model/InstrumentModel");
 
+function buildStarterEntry({ userId, inst, qty, avgFactor, product }) {
+  const avg = Number((inst.basePrice * avgFactor).toFixed(2));
+  const pct = ((inst.price - avg) / avg) * 100;
+  const entry = {
+    userId,
+    name: inst.symbol,
+    qty,
+    avg,
+    price: inst.price,
+    net: `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`,
+    day: inst.percent,
+    isLoss: inst.isDown,
+  };
+  if (product) {
+    entry.product = product;
+  }
+  return entry;
+}
+
 /**
  * Initializes virtual funds and starter MongoDB portfolio once when a user has no Funds record yet.
  */
@@ -31,25 +50,23 @@ async function ensureUserPortfolioInitialized(userId) {
   const instruments = await InstrumentModel.find({});
   const bySymbol = new Map(instruments.map((inst) => [inst.symbol, inst]));
 
-  const existingHoldingsCount = await HoldingsModel.countDocuments({ userId });
-  if (existingHoldingsCount === 0) {
-    const starterSymbols = ["BHARTIARTL", "HDFCBANK", "INFY", "ITC", "RELIANCE", "SBIN", "TCS", "WIPRO"];
+  if ((await HoldingsModel.countDocuments({ userId })) === 0) {
+    const starterSymbols = [
+      "BHARTIARTL",
+      "HDFCBANK",
+      "INFY",
+      "ITC",
+      "RELIANCE",
+      "SBIN",
+      "TCS",
+      "WIPRO",
+    ];
     const starterHoldings = starterSymbols
       .map((sym, idx) => {
         const inst = bySymbol.get(sym);
-        if (!inst) return null;
-        const avg = Number((inst.basePrice * 0.94).toFixed(2));
-        const pct = ((inst.price - avg) / avg) * 100;
-        return {
-          userId,
-          name: inst.symbol,
-          qty: (idx % 4) + 1,
-          avg,
-          price: inst.price,
-          net: `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`,
-          day: inst.percent,
-          isLoss: inst.isDown,
-        };
+        return inst
+          ? buildStarterEntry({ userId, inst, qty: (idx % 4) + 1, avgFactor: 0.94 })
+          : null;
       })
       .filter(Boolean);
 
@@ -58,26 +75,20 @@ async function ensureUserPortfolioInitialized(userId) {
     }
   }
 
-  const existingPositionsCount = await PositionsModel.countDocuments({ userId });
-  if (existingPositionsCount === 0) {
+  if ((await PositionsModel.countDocuments({ userId })) === 0) {
     const posSymbols = ["TATAPOWER", "KPITTECH"];
     const starterPositions = posSymbols
       .map((sym) => {
         const inst = bySymbol.get(sym);
-        if (!inst) return null;
-        const avg = Number((inst.basePrice * 1.01).toFixed(2));
-        const pct = ((inst.price - avg) / avg) * 100;
-        return {
-          userId,
-          product: "MIS",
-          name: inst.symbol,
-          qty: 2,
-          avg,
-          price: inst.price,
-          net: `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`,
-          day: inst.percent,
-          isLoss: inst.isDown,
-        };
+        return inst
+          ? buildStarterEntry({
+              userId,
+              inst,
+              qty: 2,
+              avgFactor: 1.01,
+              product: "MIS",
+            })
+          : null;
       })
       .filter(Boolean);
 
@@ -86,8 +97,7 @@ async function ensureUserPortfolioInitialized(userId) {
     }
   }
 
-  const existingWatchlistCount = await WatchlistModel.countDocuments({ userId });
-  if (existingWatchlistCount === 0) {
+  if ((await WatchlistModel.countDocuments({ userId })) === 0) {
     const defaultStocks = instruments.filter((i) => i.isDefaultWatchlist);
     if (defaultStocks.length > 0) {
       await WatchlistModel.insertMany(

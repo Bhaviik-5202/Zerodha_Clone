@@ -2,8 +2,7 @@ import React, { useState, useEffect } from "react";
 
 import Hero from "./Hero";
 import CreateTicket from "./CreateTicket";
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
+import { API_BASE_URL } from "../../config";
 
 function SupportPage() {
   const [searchQuery, setSearchQuery] = useState("");

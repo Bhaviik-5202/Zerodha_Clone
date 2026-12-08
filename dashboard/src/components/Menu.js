@@ -41,7 +41,7 @@ const Menu = () => {
 
   return (
     <div className="menu-container" style={{ position: "relative" }}>
-      <img src="logo.png" style={{ width: "40px" }} alt="Logo" />
+      <img src="/kite-logo.svg" style={{ width: "36px" }} alt="Kite Logo" />
       <div className="menus">
         <ul>
           <li>

@@ -1,13 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
 import { api } from "../api/client";
 import GeneralContext from "./GeneralContext";
-
-function formatINR(value) {
-  return Number(value || 0).toLocaleString("en-IN", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-}
+import { formatINR } from "../utils/portfolioMath";
 
 const Funds = () => {
   const [funds, setFunds] = useState({

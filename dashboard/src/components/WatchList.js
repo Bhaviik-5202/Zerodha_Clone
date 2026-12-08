@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect, useCallback } from "react";
+import React, { useState, useContext, useEffect, useCallback, useMemo } from "react";
 import GeneralContext from "./GeneralContext";
 import { api } from "../api/client";
 import { Tooltip, Grow } from "@mui/material";
@@ -119,44 +119,51 @@ const WatchList = () => {
 
   const tabDef =
     WATCHLIST_TABS.find((t) => t.id === activeTab) || WATCHLIST_TABS[0];
-  const filteredWatchlist = stocks
-    .filter(tabDef.filter)
-    .filter((stock) =>
-      stock.name.toLowerCase().includes(searchTerm.toLowerCase().trim())
-    );
 
-  const existingNames = new Set(stocks.map((s) => s.name));
-  const addableResults = catalogResults.filter(
-    (inst) => !existingNames.has(inst.name)
+  const filteredWatchlist = useMemo(
+    () =>
+      stocks
+        .filter(tabDef.filter)
+        .filter((stock) =>
+          stock.name.toLowerCase().includes(searchTerm.toLowerCase().trim())
+        ),
+    [stocks, tabDef, searchTerm]
   );
 
-  const labels = filteredWatchlist.map((item) => item.name);
-  const data = {
-    labels,
-    datasets: [
-      {
-        label: "Price",
-        data: filteredWatchlist.map((stock) => stock.price),
-        backgroundColor: [
-          "rgba(255, 99, 132, 0.5)",
-          "rgba(54, 162, 235, 0.5)",
-          "rgba(255, 206, 86, 0.5)",
-          "rgba(75, 192, 192, 0.5)",
-          "rgba(153, 102, 255, 0.5)",
-          "rgba(255, 159, 64, 0.5)",
-        ],
-        borderColor: [
-          "rgba(255, 99, 132, 1)",
-          "rgba(54, 162, 235, 1)",
-          "rgba(255, 206, 86, 1)",
-          "rgba(75, 192, 192, 1)",
-          "rgba(153, 102, 255, 1)",
-          "rgba(255, 159, 64, 1)",
-        ],
-        borderWidth: 1,
-      },
-    ],
-  };
+  const addableResults = useMemo(() => {
+    const existingNames = new Set(stocks.map((s) => s.name));
+    return catalogResults.filter((inst) => !existingNames.has(inst.name));
+  }, [stocks, catalogResults]);
+
+  const data = useMemo(
+    () => ({
+      labels: filteredWatchlist.map((item) => item.name),
+      datasets: [
+        {
+          label: "Price",
+          data: filteredWatchlist.map((stock) => stock.price),
+          backgroundColor: [
+            "rgba(255, 99, 132, 0.5)",
+            "rgba(54, 162, 235, 0.5)",
+            "rgba(255, 206, 86, 0.5)",
+            "rgba(75, 192, 192, 0.5)",
+            "rgba(153, 102, 255, 0.5)",
+            "rgba(255, 159, 64, 0.5)",
+          ],
+          borderColor: [
+            "rgba(255, 99, 132, 1)",
+            "rgba(54, 162, 235, 1)",
+            "rgba(255, 206, 86, 1)",
+            "rgba(75, 192, 192, 1)",
+            "rgba(153, 102, 255, 1)",
+            "rgba(255, 159, 64, 1)",
+          ],
+          borderWidth: 1,
+        },
+      ],
+    }),
+    [filteredWatchlist]
+  );
 
   return (
     <div className="watchlist-container">

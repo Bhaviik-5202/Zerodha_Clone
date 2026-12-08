@@ -17,7 +17,7 @@ function ActionLink({ href, children, style }) {
 function LeftSection({
   imageURL,
   productName,
-  productDesription,
+  productDescription,
   tryDemo,
   learnMore,
   googlePlay,
@@ -31,7 +31,7 @@ function LeftSection({
         </div>
         <div className="col-12 col-lg-6 p-4 p-lg-5">
           <h1>{productName}</h1>
-          <p>{productDesription}</p>
+          <p>{productDescription}</p>
           <div className="d-flex flex-wrap gap-4">
             <ActionLink href={tryDemo} style={{ textDecoration: "none" }}>
               Try Demo&nbsp;

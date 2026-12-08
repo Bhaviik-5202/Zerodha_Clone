@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect, useContext, useMemo } from "react";
 import { api } from "../api/client";
 import GeneralContext from "./GeneralContext";
+import { computeHoldingsMetrics, formatINR } from "../utils/portfolioMath";
 
 import { VerticalGraph } from "./VerticalGraph";
 
@@ -19,33 +20,22 @@ const Holdings = () => {
       });
   }, [refreshKey]);
 
-  const labels = allHoldings.map((subArray) => subArray["name"]);
-
-  const data = {
-    labels,
-    datasets: [
-      {
-        label: "Stock Price",
-        data: allHoldings.map((stock) => stock.price),
-        backgroundColor: "rgba(255, 99, 132, 0.5)",
-      },
-    ],
-  };
-
-  const totalInvestment = allHoldings.reduce(
-    (acc, stock) => acc + (stock.avg || 0) * (stock.qty || 0),
-    0
+  const data = useMemo(
+    () => ({
+      labels: allHoldings.map((subArray) => subArray.name),
+      datasets: [
+        {
+          label: "Stock Price",
+          data: allHoldings.map((stock) => stock.price),
+          backgroundColor: "rgba(255, 99, 132, 0.5)",
+        },
+      ],
+    }),
+    [allHoldings]
   );
-  const currentValue = allHoldings.reduce(
-    (acc, stock) => acc + (stock.price || 0) * (stock.qty || 0),
-    0
-  );
-  const totalPL = currentValue - totalInvestment;
-  const plPercentage =
-    totalInvestment > 0
-      ? ((totalPL / totalInvestment) * 100).toFixed(2)
-      : "0.00";
-  const isOverallProfit = totalPL >= 0;
+
+  const { totalInvestment, currentValue, totalPL, plPercentage, isOverallProfit } =
+    useMemo(() => computeHoldingsMetrics(allHoldings), [allHoldings]);
 
   return (
     <>
@@ -93,25 +83,20 @@ const Holdings = () => {
 
       <div className="row">
         <div className="col">
-          <h5>
-            ₹{totalInvestment.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-          </h5>
+          <h5>₹{formatINR(totalInvestment)}</h5>
           <p>Total investment</p>
         </div>
         <div className="col">
-          <h5>
-            ₹{currentValue.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-          </h5>
+          <h5>₹{formatINR(currentValue)}</h5>
           <p>Current value</p>
         </div>
         <div className="col">
           <h5 className={isOverallProfit ? "profit" : "loss"}>
             {isOverallProfit ? "+" : ""}
-            {totalPL.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}{" "}
-            ({isOverallProfit ? "+" : ""}
+            {formatINR(totalPL)} ({isOverallProfit ? "+" : ""}
             {plPercentage}%)
           </h5>
-          <p>P&L</p>
+          <p>P&amp;L</p>
         </div>
       </div>
       <VerticalGraph data={data} />
